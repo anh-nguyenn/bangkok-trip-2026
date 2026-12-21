@@ -99,10 +99,10 @@ h2 .th{font-weight:400;color:var(--muted);font-size:.62em;margin-left:8px}
 .stop .how{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px;font-size:15px}
 .mode{flex:0 0 auto;font:600 11.5px/1 var(--body);letter-spacing:.02em;padding:5px 7px;border-radius:var(--radius-s);color:#fff;background:#6B6E86;margin-top:2px}
 .mode.MRT{background:#1F4FB5}.mode.BTS{background:#3C9A3F}.mode.Grab{background:#0B8A5F}.mode.Walk{background:#6B6E86}.mode.Ferry{background:#0E7C9A}.mode.Flight{background:#B8006A}
-.stop .tip{margin:0;color:#3C3E57;font-size:15px}
+.stop .tip{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
 .stop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.stop .acts .btn{background:var(--paper);color:var(--ink)}
-.stop .acts .btn.tt{background:var(--ink);color:#fff}
+.stop .acts .btn{background:var(--paper);color:var(--ink);font-weight:500;min-height:34px}
+.stop .acts .btn:hover{background:#E6E9F2}
 .opt-label{font-size:13px;color:var(--muted)}
 .tiktok{margin-top:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tiktok figure{margin:0}
@@ -139,10 +139,10 @@ tr.total td{font-weight:600;border-bottom:0}
 .phr td:nth-child(3){font-size:17px}
 
 /* ---------- small polish ---------- */
-.stop .card,.dayhead,.panel{box-shadow:0 1px 2px rgba(28,26,58,.04),0 4px 14px rgba(28,26,58,.04)}
 .btn{min-height:36px;transition:transform .1s}
 .btn:active{transform:scale(.97)}
 .mapbtn,.only-m{display:none}
+::selection{background:#FFC6E3;color:var(--ink)}
 
 /* ---------- send this day ---------- */
 .share{margin:6px 0 0 0;background:var(--card);border:1.5px solid var(--rule);border-top:5px solid var(--c);border-radius:var(--radius-l);padding:16px 18px 18px;scroll-margin-top:130px}
@@ -151,7 +151,12 @@ tr.total td{font-weight:600;border-bottom:0}
 .share .opts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .share .opts label{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:var(--paper);border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer}
 .share .opts input{width:18px;height:18px;margin:0;accent-color:var(--c)}
-.share pre{margin:0 0 12px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--paper);border-radius:12px;padding:12px 14px;font:14px/1.5 var(--body);color:var(--ink);-webkit-user-select:text;user-select:text}
+.share details{margin:0 0 12px}
+.share summary{cursor:pointer;font:500 14px var(--display);color:var(--muted);padding:4px 0;list-style:none}
+.share summary::-webkit-details-marker{display:none}
+.share summary:before{content:"▸";display:inline-block;margin-right:6px;transition:transform .15s}
+.share details[open] summary:before{transform:rotate(90deg)}
+.share pre{margin:8px 0 0;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--paper);border-radius:12px;padding:12px 14px;font:14px/1.5 var(--body);color:var(--ink);-webkit-user-select:text;user-select:text}
 .share .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .share .row .btn{font-size:15px;padding:10px 16px}
 .btn.copied{background:#0B8A5F !important;color:#fff !important}
@@ -199,8 +204,8 @@ footer a{color:var(--ink)}
   .stop .dot{left:0;width:34px;height:34px;font-size:14px}
   .stop .card{padding:12px 13px 13px}
   .stop h4{font-size:18px}
-  .stop .how,.stop .tip{font-size:14.5px}
-  .stop .acts .btn{flex:1 1 auto;justify-content:center;min-height:40px}
+  .stop .how{font-size:15px}
+  .stop .tip{font-size:14px}
   .dayhead{padding:14px 15px}
   .dayhead h3{font-size:21px}
   .dayhead .row .btn{flex:1 1 auto;justify-content:center;min-height:40px}
@@ -238,7 +243,7 @@ footer a{color:var(--ink)}
     <div>
       <h1 lang="th">กรุงเทพฯ</h1>
       <p class="sub">Bangkok, 22 to 28 December. Five full days, temples by day, a night market every night.</p>
-      <p class="meta">Home base is in Pom Prap, a 10-minute walk from Chinatown. Tap any stop for how to get there, open it in Google Maps, or watch someone who's already been.</p>
+      <p class="meta">Home base: Pom Prap, a 10-minute walk from Chinatown.</p>
     </div>
     <div class="roofsign" id="nownext" aria-live="polite">
       <p class="k" id="nn-k">Up next</p>
@@ -253,7 +258,7 @@ footer a{color:var(--ink)}
   <section class="block" id="plan">
     <div class="wrap">
       <h2>Day plans <span class="th" lang="th">แผนเที่ยว</span></h2>
-      <p class="lede">Each day stays in one part of the city. Pick a day, then tap a stop to find it on the map.</p>
+      <p class="lede">One area of the city per day. Tap a stop to see it on the map.</p>
       <div class="days" role="tablist" id="days"></div>
       <div class="plan">
         <div class="mapbox">
@@ -581,7 +586,7 @@ function renderDay(key, opts){
     const navBtn = p ? '<a class="btn small" target="_blank" rel="noopener" href="'+navUrl(navTarget(s))+'" onclick="event.stopPropagation()">Directions</a>' : "";
     const vids = (s.vids||[]);
     const mapBtn = p ? '<button class="btn small only-m" onclick="event.stopPropagation();showOnMap('+i+')">Map</button>' : "";
-    const vidBtn = vids.length ? '<button class="btn small tt" data-vids="'+i+'" onclick="event.stopPropagation();showVids('+i+',this)">Watch on TikTok ('+vids.length+')</button>' : "";
+    const vidBtn = vids.length ? '<button class="btn small tt" data-vids="'+i+'" onclick="event.stopPropagation();showVids('+i+',this)">TikTok ('+vids.length+')</button>' : "";
     return '<li class="stop'+(p?"":" nopin")+'" id="stop-'+i+'">'+
       '<span class="dot" aria-hidden="true">'+num+'</span>'+
       '<div class="card" tabindex="0" role="button" aria-label="Show '+esc(s.name)+' on the map" onclick="selectStop(current,'+i+',true)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStop(current,'+i+',true)}">'+
@@ -595,17 +600,17 @@ function renderDay(key, opts){
   }).join("");
   $("#daypanel").innerHTML =
     '<div class="dayhead" style="--c:'+day.color+'"><h3>'+esc(day.t1)+': '+esc(day.title)+'</h3><p>'+esc(day.blurb)+'</p>'+
-    '<div class="row"><a class="btn dark small" target="_blank" rel="noopener" href="'+dayRouteUrl(day)+'">Open the day in Google Maps</a>'+
-    '<button class="btn small ghost" type="button" onclick="copyDay(this)">Copy day plan</button></div></div>'+
+    '<div class="row"><a class="btn dark small" target="_blank" rel="noopener" href="'+dayRouteUrl(day)+'">Day route in Google Maps</a>'+
+    '<button class="btn small ghost" type="button" onclick="copyDay(this)">Copy plan</button></div></div>'+
     '<ol class="line" style="--c:'+day.color+'">'+items+'</ol>'+
     '<section class="share" id="share" style="--c:'+day.color+'" aria-labelledby="share-h">'+
       '<h3 id="share-h">Send this day to a friend</h3>'+
-      '<p class="sub">The '+esc(day.t1)+' plan as plain text, ready to paste into WhatsApp, Telegram or Messages.</p>'+
+      '<p class="sub">Plain text for WhatsApp, Telegram or Messages.</p>'+
       '<div class="opts">'+
         '<label><input type="checkbox" data-opt="links"'+(shareOpts.links?' checked':'')+'> Google Maps links</label>'+
         '<label><input type="checkbox" data-opt="tips"'+(shareOpts.tips?' checked':'')+'> Tips</label>'+
       '</div>'+
-      '<pre id="share-text"></pre>'+
+      '<details><summary>Preview</summary><pre id="share-text"></pre></details>'+
       '<div class="row"><button class="btn dark" type="button" onclick="copyDay(this)">Copy text</button>'+
       (navigator.share ? '<button class="btn ghost" type="button" onclick="shareDay()">Share…</button>' : '')+'</div>'+
     '</section>';
@@ -638,12 +643,12 @@ window.selectStop = selectStop;
 function showVids(i, btn){
   const box = document.getElementById("vids-"+i);
   const s = current.stops[i];
-  if (!box.hidden){ box.hidden = true; box.innerHTML = ""; btn.textContent = "Watch on TikTok ("+s.vids.length+")"; return; }
+  if (!box.hidden){ box.hidden = true; box.innerHTML = ""; btn.textContent = "TikTok ("+s.vids.length+")"; return; }
   box.innerHTML = s.vids.map(v =>
     '<figure><iframe loading="lazy" allow="fullscreen; encrypted-media" title="TikTok by @'+esc(v[0])+'" src="https://www.tiktok.com/player/v1/'+v[1]+'?description=1&music_info=0&rel=0"></iframe>'+
     '<figcaption>'+esc(v[2])+'<br><a target="_blank" rel="noopener" href="https://www.tiktok.com/@'+esc(v[0])+'/video/'+v[1]+'">@'+esc(v[0])+' on TikTok</a></figcaption></figure>'
   ).join("");
-  box.hidden = false; btn.textContent = "Hide videos";
+  box.hidden = false; btn.textContent = "Hide";
 }
 window.showVids = showVids;
 
