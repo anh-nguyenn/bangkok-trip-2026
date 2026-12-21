@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C1A3A">
+<title>Bangkok, 22–28 Dec 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E3007D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EBKK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --paper:#F3F5FA;
+  --card:#FFFFFF;
+  --ink:#1C1A3A;
+  --muted:#5D6079;
+  --rule:#DCE0EB;
+  --taxi:#E3007D;
+  --gold:#F2B705;
+  --line:#6B6E86;
+  --radius-s:6px;
+  --radius-l:18px;
+  --display:"Mitr", system-ui, sans-serif;
+  --body:"Anuphan", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--taxi);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:1200;background:var(--ink);color:#fff}
+.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;height:52px}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .brand{font:600 18px var(--display);color:var(--taxi);margin-right:10px;white-space:nowrap;text-decoration:none}
+.nav a.sec{white-space:nowrap;text-decoration:none;font-size:15px;padding:6px 10px;border-radius:999px;color:#D9DAF0}
+.nav a.sec:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:26px 0 30px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:end}
+.hero h1{margin:0;padding-bottom:.08em;font:600 clamp(64px,14vw,148px)/1.12 var(--display);color:var(--taxi);letter-spacing:-.01em}
+.hero .sub{margin:14px 0 0;font:400 clamp(18px,2.4vw,23px)/1.35 var(--display);color:#fff;max-width:30ch}
+.hero .meta{margin:12px 0 0;color:#B9BAD6;font-size:15px;max-width:46ch}
+/* signature: the taxi roof sign */
+.roofsign{position:relative;background:var(--taxi);color:#fff;border-radius:22px 22px 10px 10px;padding:16px 18px 18px;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.roofsign:before{content:"";position:absolute;left:18%;right:18%;top:-9px;height:9px;background:#B8006A;border-radius:6px 6px 0 0}
+.roofsign .k{font:500 14px var(--display);opacity:.88;margin:0}
+.roofsign .big{font:600 26px/1.15 var(--display);margin:4px 0 2px}
+.roofsign .when{font-size:15px;opacity:.95;margin:0}
+.roofsign .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;text-decoration:none;font-weight:600;font-size:14px;padding:9px 13px;border-radius:999px;background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.small{font-size:13px;padding:7px 11px}
+
+/* ---------- section heads ---------- */
+section.block{padding:34px 0 8px}
+h2{font:600 clamp(28px,4vw,38px)/1.1 var(--display);margin:0 0 6px}
+h2 .th{font-weight:400;color:var(--muted);font-size:.62em;margin-left:8px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:64ch}
+
+/* ---------- day picker (transit line badges) ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.day-tab{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;text-align:left}
+.day-tab .badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 16px var(--display);background:var(--c)}
+.day-tab .t1{display:block;font:500 15px/1.1 var(--display)}
+.day-tab .t2{display:block;font-size:12.5px;color:var(--muted)}
+.day-tab[aria-selected="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+
+/* ---------- plan layout ---------- */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.mapbox{position:sticky;top:64px}
+#map{height:calc(100vh - 150px);min-height:420px;border-radius:var(--radius-l);border:1.5px solid var(--rule);background:#e8ebf3}
+.mapnote{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.dayhead{border-radius:var(--radius-l);background:var(--card);border:1.5px solid var(--rule);padding:16px 18px;margin-bottom:14px}
+.dayhead h3{margin:0;font:600 24px/1.2 var(--display)}
+.dayhead p{margin:6px 0 12px;color:var(--muted)}
+.dayhead .row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* the line */
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line:before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:6px;border-radius:3px;background:var(--c)}
+.stop{position:relative;padding:0 0 14px 60px}
+.stop .dot{position:absolute;left:6px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:4px solid var(--c);display:grid;place-items:center;font:600 15px var(--display);color:var(--ink);z-index:1}
+.stop.nopin .dot{border-style:dashed}
+.stop .card{background:var(--card);border:1.5px solid var(--rule);border-radius:var(--radius-l);padding:13px 15px 14px;cursor:pointer;transition:border-color .15s}
+.stop .card:hover{border-color:var(--c)}
+.stop.active .card{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.stop .time{font:500 14px var(--display);color:var(--muted)}
+.stop h4{margin:1px 0 6px;font:600 19px/1.25 var(--display)}
+.stop .how{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px;font-size:15px}
+.mode{flex:0 0 auto;font:600 11.5px/1 var(--body);letter-spacing:.02em;padding:5px 7px;border-radius:var(--radius-s);color:#fff;background:#6B6E86;margin-top:2px}
+.mode.MRT{background:#1F4FB5}.mode.BTS{background:#3C9A3F}.mode.Grab{background:#0B8A5F}.mode.Walk{background:#6B6E86}.mode.Ferry{background:#0E7C9A}.mode.Flight{background:#B8006A}
+.stop .tip{margin:0;color:#3C3E57;font-size:15px}
+.stop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stop .acts .btn{background:var(--paper);color:var(--ink)}
+.stop .acts .btn.tt{background:var(--ink);color:#fff}
+.opt-label{font-size:13px;color:var(--muted)}
+.tiktok{margin-top:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tiktok figure{margin:0}
+.tiktok iframe{width:100%;aspect-ratio:9/16;max-height:560px;border:0;border-radius:14px;background:#000}
+.tiktok figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- generic content ---------- */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{background:var(--card);border:1.5px solid var(--rule);border-radius:var(--radius-l);padding:18px 20px}
+.panel h3{margin:0 0 8px;font:600 21px/1.2 var(--display)}
+.panel p{margin:0 0 10px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:4px 0}
+.panel.hot{border-color:var(--taxi);box-shadow:0 0 0 2px var(--taxi) inset}
+.tag{display:inline-block;font:600 12.5px var(--body);padding:3px 8px;border-radius:var(--radius-s);background:#FFE3F1;color:#9B0055;margin-left:6px;vertical-align:2px}
+.tag.cash{background:#FFF3C9;color:#7A5A00}
+
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.checks li:last-child{border-bottom:0}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--taxi);flex:0 0 auto}
+.checks label{cursor:pointer}
+.checks .when{display:block;font:500 13px var(--display);color:var(--muted)}
+.checks .note{display:block;font-size:14px;color:var(--muted)}
+.checks li.done label{text-decoration:line-through;text-decoration-color:rgba(28,26,58,.35);color:var(--muted)}
+.progress{font:500 15px var(--display);color:var(--muted);margin:0 0 6px}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 14px var(--display);color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:600;border-bottom:0}
+
+.phr td:nth-child(3){font-size:17px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+
+/* leaflet bits */
+.pin{width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;border:3px solid #fff;display:grid;place-items:center;font:600 14px var(--display);box-shadow:0 2px 6px rgba(28,26,58,.35)}
+.pin.home{border-radius:9px;background:var(--ink);font-size:11px;width:44px}
+.pin.air{border-radius:9px;background:#B8006A;font-size:11px;width:40px}
+.pin.big{transform:scale(1.25)}
+.leaflet-popup-content{font:14px/1.45 var(--body);margin:10px 12px}
+.leaflet-popup-content b{font:600 15px var(--display)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .mapbox{position:sticky;top:52px;z-index:500;background:var(--paper);padding-bottom:6px}
+  #map{height:38vh;min-height:250px}
+  .mapnote{display:none}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{padding:0 12px}
+  .stop{padding-left:52px}
+  .line:before{left:17px}
+  .stop .dot{left:2px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">BKK 26</a>
+    <a class="sec" href="#plan">Day plans</a>
+    <a class="sec" href="#arrive">Landing</a>
+    <a class="sec" href="#before">Before we fly</a>
+    <a class="sec" href="#pack">Packing</a>
+    <a class="sec" href="#money">Money</a>
+    <a class="sec" href="#thai">Thai phrases</a>
+    <a class="sec" href="#help">Help</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 lang="th">กรุงเทพฯ</h1>
+      <p class="sub">Bangkok, 22 to 28 December. Five full days, temples by day, a night market every night.</p>
+      <p class="meta">Home base is in Pom Prap, a 10-minute walk from Chinatown. Tap any stop for how to get there, open it in Google Maps, or watch someone who's already been.</p>
+    </div>
+    <div class="roofsign" id="nownext" aria-live="polite">
+      <p class="k" id="nn-k">Up next</p>
+      <p class="big" id="nn-title">Loading…</p>
+      <p class="when" id="nn-when"></p>
+      <div class="row" id="nn-row"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="plan">
+    <div class="wrap">
+      <h2>Day plans <span class="th" lang="th">แผนเที่ยว</span></h2>
+      <p class="lede">Each day stays in one part of the city. Pick a day, then tap a stop to find it on the map.</p>
+      <div class="days" role="tablist" id="days"></div>
+      <div class="plan">
+        <div class="mapbox">
+          <div id="map" role="region" aria-label="Map of the selected day"></div>
+          <p class="mapnote">Dashed lines show the order of stops, not the road route. For directions, use the Google Maps buttons.</p>
+        </div>
+        <div id="daypanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="arrive">
+    <div class="wrap">
+      <h2>Landing at Don Mueang <span class="th" lang="th">ดอนเมือง</span></h2>
+      <p class="lede">SL 105 lands at Terminal 1 at 11:15 PM. Trains stop around midnight, so it's a car to home base. About 25 km, 35–45 minutes at night.</p>
+      <div class="grid2">
+        <div class="panel hot">
+          <h3>Grab or Bolt <span class="tag">Cashless</span></h3>
+          <p>Paid by the card in the app, price shown before you book. Your Singapore Grab account works as is; add a card to Bolt before you fly.</p>
+          <ul>
+            <li>After customs, follow the app's pickup point and the airport signs on level 1. Gate numbers move, so trust the app.</li>
+            <li>Destination: search <b>White &amp; Tan Cafe</b> (the host's tip) or paste the address from the host's message.</li>
+            <li>Four people with bags: choose a bigger car, or book two.</li>
+            <li>Turn on your eSIM or roaming before landing, or there's no data to book with.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Host pickup <span class="tag cash">Ask how to pay</span></h3>
+          <p>450 THB per trip, cheapest door to door, and the driver waits for you. Book it with the host in advance and ask whether they take PromptPay QR (PayLah, OCBC and UOB TMRW can scan it) or only cash.</p>
+          <h3 style="margin-top:14px">Airport taxi <span class="tag cash">Cash only</span></h3>
+          <p>Official queue on level 1. The host estimates about 500 THB plus expressway tolls. Have small notes ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="before">
+    <div class="wrap">
+      <h2>Before we fly <span class="th" lang="th">ก่อนบิน</span></h2>
+      <p class="lede">Ticks save on this phone only.</p>
+      <div class="panel">
+        <p class="progress" data-progress="before"></p>
+        <ul class="checks" data-list="before"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pack">
+    <div class="wrap">
+      <h2>Packing <span class="th" lang="th">เช็คลิสต์</span></h2>
+      <p class="lede">The full list with a column per person is in the Excel file. These are the things that would hurt to forget.</p>
+      <div class="panel">
+        <p class="progress" data-progress="pack"></p>
+        <ul class="checks" data-list="pack"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="money">
+    <div class="wrap">
+      <h2>Money <span class="th" lang="th">เงิน</span></h2>
+      <p class="lede">Budget is S$500 each for spending in Bangkok. At about 25.5 baht to the dollar that's roughly 12,750 THB. The plan below uses about 11,900 of it.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Per person, estimated</h3>
+          <table>
+            <thead><tr><th>What</th><th class="n">THB</th></tr></thead>
+            <tbody id="budget"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>How to pay</h3>
+          <ul>
+            <li><b>Cash:</b> street food, markets, boats, temples, taxis, Phed Mark, boat noodles. Bring about <b>7,000 THB each</b> in small notes.</li>
+            <li><b>Thai QR (PromptPay):</b> scan with DBS PayLah, OCBC or UOB TMRW and pay from your Singapore account. Handy when cash runs low.</li>
+            <li><b>Card:</b> malls, Grab and Bolt, chain restaurants, the Grand Palace ticket office.</li>
+            <li><b>ATMs:</b> Thai ATMs charge about 220–250 THB per foreign withdrawal. Backup only.</li>
+          </ul>
+          <p style="margin-top:12px;color:var(--muted)">Optional extras that would push it over: a Wat Arun photographer, Muay Thai, the Mahanakhon SkyWalk (about 1,300–1,500 THB each).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="thai">
+    <div class="wrap">
+      <h2>A little Thai <span class="th" lang="th">พูดไทย</span></h2>
+      <p class="lede">Men end polite sentences with krub, women with ka.</p>
+      <div class="panel">
+        <table class="phr">
+          <thead><tr><th>English</th><th>Say it</th><th>Thai</th></tr></thead>
+          <tbody id="phrases"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="help">
+    <div class="wrap">
+      <h2>If something goes wrong <span class="th" lang="th">ช่วยด้วย</span></h2>
+      <div class="grid2">
+        <div class="panel">
+          <table>
+            <tbody>
+              <tr><td>Tourist Police, English, 24 h</td><td class="n"><a href="tel:1155">1155</a></td></tr>
+              <tr><td>Ambulance</td><td class="n"><a href="tel:1669">1669</a></td></tr>
+              <tr><td>Police</td><td class="n"><a href="tel:191">191</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <ul>
+            <li>Keep a photo of your passport page on your phone and in Drive.</li>
+            <li>Ignore anyone outside the Grand Palace who says it's "closed today".</li>
+            <li>No vapes: they're illegal in Thailand and in Singapore.</li>
+            <li>Weather this week: about 21°C at dawn, 31–34°C in the afternoon, almost no rain.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Opening hours, prices and entry rules were checked on 19–21 December 2026; check again on the day for anything that matters. Videos are other travellers' TikToks, shown with TikTok's own player. Map data © OpenStreetMap contributors, tiles © CARTO.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ================= data ================= */
+const HOME = {name:"Home base (near White & Tan Cafe)", short:"Home", lat:13.7441349, lng:100.5148196, pid:"ChIJw5lxu4aZ4jARjiZu_mA6v6M", q:"White & Tan Cafe"};
+const DMK  = {name:"Don Mueang Airport (DMK), Terminal 1", short:"DMK", lat:13.9150135, lng:100.6054823, pid:"ChIJLaasHYiC4jARoP8LPbMAAQ8", q:"Don Mueang International Airport"};
+
+/* at = Bangkok local time. vids = TikTok video ids found by search, with the creator handle. */
+const DAYS = [
+ {key:"arr", badge:"✈", t1:"Tue 22", t2:"Fly in", color:"#6B6E86", title:"Fly in", blurb:"Evening flight, midnight ride to home base.", route:{from:DMK, to:HOME}, stops:[
+  {at:"2026-12-22T17:40", t:"6:40 PM Singapore time", name:"Check in at Changi Terminal 4", mode:"Flight", how:"Thai Lion Air counters close about 1 hour before departure.", tip:"Passports and TDAC QR codes ready. Power banks in hand luggage, max two each."},
+  {at:"2026-12-22T20:40", t:"9:40 PM Singapore time", name:"SL 105 takes off", mode:"Flight", how:"2 h 35 min. Bangkok is 1 hour behind Singapore.", tip:"No charging or using power banks on board."},
+  {at:"2026-12-22T23:15", t:"11:15 PM", place:DMK, name:"Land at Don Mueang, Terminal 1", mode:"Flight", how:"Immigration: passport plus the TDAC QR code.", tip:"Switch on your eSIM or roaming before you land."},
+  {at:"2026-12-23T00:15", t:"About 12:15 AM", place:HOME, name:"Ride to home base", mode:"Grab", how:"Grab or Bolt from the pickup point the app shows after customs, paid by card. Or the host's car (450 THB) if booked.", tip:"Four people with bags: choose a bigger car or book two. Message the host your arrival time."}
+ ]},
+ {key:"d1", badge:"1", t1:"Wed 23", t2:"Old Town", color:"#C99500", title:"Old Town, garlands and Thai costume", blurb:"The temples on both banks of the river, costume photos at Wat Arun, Chinatown food at night.", stops:[
+  {at:"2026-12-23T09:45", t:"9:45 AM", lat:13.7498558, lng:100.4915765, pid:"ChIJPzZsMU6Z4jARQUzvk913bCo", name:"The Grand Palace", mode:"Grab", how:"Grab or Bolt 15 min from home base. Or MRT Wat Mangkon to Sanam Chai (2 stops) and walk 15 min.", tip:"Covered shoulders and knees. 500 THB. Allow 2 hours. Ticket office shuts 3:30 PM."},
+  {at:"2026-12-23T12:00", t:"12:00 PM", lat:13.7416831, lng:100.4963788, pid:"ChIJL-UmnhyZ4jARuwY-UTadgnI", name:"Pak Khlong Talat: lunch and a malai hair garland", mode:"Walk", how:"Walk 15 min south along Maha Rat Rd, or tuk-tuk 5 min.", tip:"The hair-garland stall is next to Mixue, about 120 THB, 9 AM to 6 PM, walk-in. For a sit-down garland-making class instead, White Lotus on Ban Mo Rd takes bookings."},
+  {at:"2026-12-23T15:00", t:"3:00 PM", lat:13.7443301, lng:100.4869513, pid:"ChIJoQWvQZeZ4jARusPhswtUdFI", name:"Absolute Thai: costume rental", mode:"Ferry", how:"Walk 10 min to Tha Tien pier, cross-river ferry (about 5 THB), walk 5 min.", tip:"Book a slot, it's Christmas week. Lockers for bags. If you're wearing the garland, ask them to style around it.", vids:[["thesamtyler","7447365993019591943","Costume, hair, makeup and shoot from this same shop"],["beardedtravels","7566212260574563606","Couple's costume shoot at Wat Arun"]]},
+  {at:"2026-12-23T15:45", t:"3:45 PM", lat:13.7438652, lng:100.488444, pid:"ChIJaSv_6gaZ4jARnbiUVn6Z_YY", name:"Wat Arun in costume", mode:"Walk", how:"Walk 3 min from the costume shop.", tip:"Golden light from about 4:30 PM, sunset near 5:55 PM. Entry 200 THB, closes 6 PM."},
+  {at:"2026-12-23T18:15", t:"6:15 PM", lat:13.7464237, lng:100.4927733, pid:"ChIJgcxFcQWZ4jARLsIR9Qia9H0", name:"Wat Pho", mode:"Ferry", how:"Return the costumes, ferry back to Tha Tien, walk 3 min.", tip:"The Reclining Buddha in the quiet evening hour. 300 THB. The first thing to skip if everyone's tired."},
+  {at:"2026-12-23T20:00", t:"8:00 PM", lat:13.7373794, lng:100.5129349, pid:"ChIJ95Nh9yGZ4jARAjfcG2uIZFg", name:"Yaowarat Road: Chinatown night food", mode:"MRT", how:"MRT Sanam Chai to Wat Mangkon (2 stops). Walk 700 m home afterwards.", tip:"Neon, seafood, toasted buns, mango sticky rice. Busiest after 7 PM.", vids:[["friendsfromthailand","7321994721956596997","Street food walk on Yaowarat"]]}
+ ]},
+ {key:"d2", badge:"2", t1:"Thu 24", t2:"Siam", color:"#3C9A3F", title:"Siam, CentralWorld and Banthat Thong", blurb:"Christmas Eve around Siam, with the 3-hour mall block, then dinner on Banthat Thong, under 1 km from home.", stops:[
+  {at:"2026-12-24T08:45", t:"8:45 AM", lat:13.7342148, lng:100.5273656, pid:"ChIJcQ8J1TCZ4jARRBaANjybQI0", name:"Chula 50 Kitchen", mode:"Grab", how:"Grab or Bolt 7 min.", tip:"Crab fried rice and crab curry for breakfast. Open 7 AM to 7 PM, closed Sundays.", vids:[["kivalive","7381045357179915528","What to order, and why to come early"]]},
+  {at:"2026-12-24T10:00", t:"10:00 AM", lat:13.7493569, lng:100.5281613, pid:"ChIJWVT7hDKZ4jARGJOhe21RhOk", name:"Jim Thompson House", mode:"Grab", how:"Grab or Bolt 10 min.", tip:"House visits are by guided tour, about 45 min. 250 THB."},
+  {at:"2026-12-24T11:30", t:"11:30 AM", lat:13.7535942, lng:100.530245, pid:"ChIJQcxNN8ue4jAR4OLc3JszrTY", name:"Jaekoy (Phetchaburi 12)", mode:"Walk", how:"Walk 8 to 10 min north.", tip:"Isaan lunch: som tam, grilled pork, salmon salad. Ask for less spicy."},
+  {at:"2026-12-24T13:00", t:"1:00 PM", lat:13.7450989, lng:100.5320256, pid:"ChIJ1SuDiNKe4jARSYUpqUN3f3w", name:"Siam Square Soi 2", mode:"BTS", how:"BTS Ratchathewi to Siam (1 stop), or walk 15 min.", tip:"After You, ChaTraMue and BHC Chicken (Siam Center, 2nd floor) are all a few minutes apart."},
+  {at:"2026-12-24T14:15", t:"2:15 PM", lat:13.7465337, lng:100.5391488, pid:"ChIJ4VX0ws-e4jARBGaQ2IACrcQ", name:"centralwOrld", mode:"Walk", how:"Walk 10 min along the covered skywalk.", tip:"The 3-hour mall block. Thong Smith boat noodles and Azabu Sabo gelato are on floor 3. Christmas tree outside."},
+  {at:"2026-12-24T17:15", t:"5:15 PM", lat:13.7471417, lng:100.5411994, pid:"ChIJ2VmPMqCf4jARWPNQdDPYkfE", name:"Big C Ratchadamri", mode:"Walk", how:"Walk 3 min across Ratchadamri Rd.", tip:"Snacks and souvenirs at supermarket prices."},
+  {at:"2026-12-24T18:45", t:"6:45 PM", lat:13.7424996, lng:100.5225179, pid:"ChIJFVMU6y6Z4jARfM273-HwetM", name:"Jeh O Chula", mode:"Grab", how:"Grab or Bolt 15 min. Drop the shopping at home on the way if you like.", tip:"Take a queue number in their app, then wander. Backup with the same tom yum mama: Baan Kook Kai, 150 m away.", vids:[["theycallmegenny","7287230070240840967","How to skip the queue"],["thechinitafoodie","7243441344104910085","Is it worth lining up for?"]]},
+  {at:"2026-12-24T20:30", t:"8:30 PM", lat:13.7422279, lng:100.5229319, pid:"ChIJW-xQ-xmZ4jARDScM8VET6FA", name:"Nueng Nom Nua", mode:"Walk", how:"Walk 1 min. Afterwards walk 15 min home, or Grab 5 min.", tip:"Toast cubes, dips and fresh milk. Night food street of the day.", vids:[["floofyjer","7399156853915143431","Toast and milk, opposite Jeh O"]]}
+ ]},
+ {key:"d3", badge:"3", t1:"Fri 25", t2:"River", color:"#1E6FD9", title:"Talat Noi, the Big Buddha and the river", blurb:"Old Chinatown lanes, across to the giant Buddha and the canal artists, Christmas lights at ICONSIAM, then the night market.", stops:[
+  {at:"2026-12-25T09:15", t:"9:15 AM", lat:13.7339233, lng:100.5121152, pid:"ChIJ_aniUACZ4jAR1QV5lqZTCjM", name:"Slow bar Chocolate, Talat Noi", mode:"Walk", how:"Walk 15 min south from home base.", tip:"Taste before you order. Then the Talat Noi street-art lanes."},
+  {at:"2026-12-25T10:00", t:"10:00 AM", lat:13.7373132, lng:100.5089791, pid:"ChIJ8xRwiR-Z4jARZCMqxmCFkd4", name:"Song Wat Road", mode:"Walk", how:"Walk 8 min north.", tip:"Old warehouses turned cafes and galleries."},
+  {at:"2026-12-25T11:30", t:"11:30 AM", lat:13.7215514, lng:100.4719368, pid:"ChIJZ6CYhMaZ4jARJ98e1bZkf5Y", name:"Hidden Bangkok Bistro", mode:"Grab", how:"Grab or Bolt 20–25 min across the river.", tip:"Lunch facing the giant Buddha. Take a queue number as soon as you arrive.", vids:[["bangkokfoodie","7636331927439543573","The view from the tables"]]},
+  {at:"2026-12-25T12:45", t:"12:45 PM", lat:13.7217762, lng:100.4703579, pid:"ChIJvwXXwEWY4jARC2dj117syBA", name:"Wat Paknam", mode:"Walk", how:"Walk 5–10 min.", tip:"Free. Go up to the top floor of the white stupa for the green glass pagoda.", vids:[["richie.got.you","7343217194571943173","The Buddha and the emerald pagoda"]]},
+  {at:"2026-12-25T13:45", t:"1:45 PM", lat:13.731232, lng:100.4633342, pid:"ChIJF6uVAzt9HTEROKM0WKZMU7M", name:"The Artist House, Khlong Bang Luang", mode:"Grab", how:"Grab or Bolt 10 min.", tip:"Canal-side workshop: painting or bead bracelets, from about 150 THB. Open 10 AM to 6 PM.", vids:[["terrxteo","7437022343081233671","Things to do here as a couple or with friends"]]},
+  {at:"2026-12-25T15:45", t:"3:45 PM", lat:13.7268131, lng:100.5103667, pid:"ChIJFRjwgc2Z4jAR9JIadoa9YBY", name:"ICONSIAM", mode:"Grab", how:"Grab or Bolt 20–25 min.", tip:"The 3-hour mall block. SookSiam on the ground floor for dinner, HAUS NOWHERE on M and 1st floor, the river terrace for Christmas lights at dusk.", vids:[["lifeinthailandnow","7394737307846282512","SookSiam, the indoor floating market"]]},
+  {at:"2026-12-25T19:45", t:"7:45 PM", lat:13.76792, lng:100.5711979, pid:"ChIJk31AdLKf4jARXwt8iVGkqwI", name:"Jodd Fairs Ratchada", mode:"MRT", how:"Grab to MRT Hua Lamphong, then MRT to Thailand Cultural Centre, Exit 4. The same line runs straight back home.", tip:"Open 5 PM to 1 AM. Volcano pork ribs, grilled seafood, smoothies.", vids:[["bangkok.discovery","7458514614075051265","Walk-through of the new site"]]}
+ ]},
+ {key:"d4", badge:"4", t1:"Sat 26", t2:"Sukhumvit", color:"#E3007D", title:"Erawan, EmSphere, Tichuca and the train market", blurb:"One line down Sukhumvit by BTS, a rooftop at sunset, then the big vintage night market.", stops:[
+  {at:"2026-12-26T10:15", t:"10:15 AM", lat:13.6294498, lng:100.5893623, pid:"ChIJL-1RuzKh4jARd-9ZboreTeA", name:"The Erawan Museum", mode:"BTS", how:"MRT Hua Lamphong to Sukhumvit, BTS Asok to Chang Erawan, then Bolt 5 min. About 1 hour.", tip:"500 THB at the gate; online tickets are cheaper. Open 9 AM to 6 PM.", vids:[["lifeinthailandnow","7405572199333170449","The elephant, inside and out"]]},
+  {at:"2026-12-26T12:45", t:"12:45 PM", lat:13.7322995, lng:100.5662275, pid:"ChIJOVGLdfWf4jARwWvk1NHh5EA", name:"EMSPHERE", mode:"BTS", how:"BTS Chang Erawan to Phrom Phong, about 25 min, walk 5 min.", tip:"The 3-hour mall block. Lunch in the ground-floor food hall."},
+  {at:"2026-12-26T16:00", t:"4:00 PM", lat:13.7202176, lng:100.5838945, pid:"ChIJ115G2E-f4jARGSJGa50Ly6A", name:"Phed Mark", mode:"BTS", how:"BTS Phrom Phong to Ekkamai (2 stops), walk 3 min.", tip:"Pad krapow, early dinner. Cash only; order spice level 1 or 2. Closes 7 PM."},
+  {at:"2026-12-26T17:00", t:"5:00 PM", lat:13.7223968, lng:100.5805317, pid:"ChIJPXYszxSf4jARvqTluQfT_is", name:"Tichuca Rooftop Bar", mode:"Walk", how:"Walk 7 min to the T-One Building, lift to floor 46.", tip:"Opens 5 PM. Be at the door then to skip the queue and catch sunset. Bring passports; one drink each is the entry.", vids:[["mysuitcasejourneys","7237685542375197957","Come at 5 PM, bring ID"],["sandymakessense","7462318706916429089","Sunset under the glowing tree"]]},
+  {at:"2026-12-26T19:15", t:"7:15 PM", lat:13.6923443, lng:100.6512123, pid:"ChIJDYDMLHBgHTERm8DRBile97w", name:"Train Night Market Srinagarindra", mode:"Grab", how:"Grab or Bolt 20–25 min. Grab home takes about 40 min.", tip:"Open Thursday to Sunday from 5 PM. Vintage cars, thrift stalls, lots of food.", vids:[["biteswithlily","7598108209903127829","Everything she ate there"]]}
+ ]},
+ {key:"d5", badge:"5", t1:"Sun 27", t2:"Chatuchak", color:"#7A3FB0", title:"Chatuchak, boat noodles, last Banthat Thong dinner", blurb:"Shopping in the morning, a free afternoon to pack, and a short last dinner close to home before the early airport ride.", stops:[
+  {at:"2026-12-27T10:00", t:"10:00 AM", lat:13.799781, lng:100.5504245, pid:"ChIJ3fiD6BSc4jARS324hNeR8ZE", name:"Chatuchak Weekend Market", mode:"MRT", how:"MRT Hua Lamphong to Kamphaeng Phet, direct, about 40 min.", tip:"Cash, comfy shoes, a spare bag.", vids:[["ladydyla00","7521054066743545096","Souvenirs, clothes, bags and food"]]},
+  {at:"2026-12-27T13:30", t:"1:30 PM", lat:13.7658053, lng:100.5394452, pid:"ChIJ46MaYLCe4jARYgKxjbDAMYw", name:"Baan Kuay Tiew Ruathong", mode:"BTS", how:"BTS Mo Chit to Victory Monument (4 stops), walk 5 min.", tip:"Small bowls of boat noodles, about 20 THB each, so order several. Cash only. Closed Mondays.", vids:[["dinhaobongg","7363951387065044225","Top 3 flavours, reviewed in Vietnamese"]]},
+  {at:"2026-12-27T15:00", t:"3:00 PM", place:HOME, name:"Home base: rest and pack", mode:"Grab", how:"Grab or Bolt 20 min.", tip:"Weigh bags for the 7 kg cabin limit. Confirm the 4:45 AM airport car."},
+  {at:"2026-12-27T18:00", t:"6:00 PM", lat:13.7466887, lng:100.5237356, pid:"ChIJqZ1x1xGZ4jAR_z_74kP1EwA", name:"Som Som Seafood", mode:"Grab", how:"Grab 5 min or walk 15 min.", tip:"Grilled river prawns, curry crab. Closed Wednesdays. Backup on the same street: Puponfai.", vids:[["bangkok.discovery","7350645403747929352","Four curry-crab spots, Som Som included"]]},
+  {at:"2026-12-27T19:15", t:"7:15 PM", lat:13.7417084, lng:100.5226502, pid:"ChIJPaHdLxKZ4jARyYrky-xvvtg", name:"Thai Dong Kha", mode:"Walk", how:"Walk 8 min south along Banthat Thong.", tip:"Marinated raw seafood by the scoop, to share."},
+  {at:"2026-12-27T20:00", t:"8:00 PM", lat:13.7369497, lng:100.5219298, pid:"ChIJkYmQ3RCZ4jARRjxPaEGJgYA", name:"Mother Cows", mode:"Walk", how:"Walk 7 min south. Home by 9 PM.", tip:"French toast with milk ice cream to finish the trip."}
+ ]},
+ {key:"dep", badge:"✈", t1:"Mon 28", t2:"Fly home", color:"#6B6E86", title:"Fly home", blurb:"Early start. No sightseeing today.", route:{from:HOME, to:DMK}, stops:[
+  {at:"2026-12-28T04:45", t:"4:45 AM", place:HOME, name:"Leave home base", mode:"Grab", how:"Pre-booked Grab, Bolt or the host's car, about 30 min.", tip:"Check the SG Arrival Card is done for all four of us."},
+  {at:"2026-12-28T05:20", t:"5:20 AM", place:DMK, name:"Check in at Don Mueang, Terminal 1", mode:"Flight", how:"Thai Lion Air counters close about 1 hour before departure.", tip:"Cabin bags 7 kg."},
+  {at:"2026-12-28T07:50", t:"7:50 AM", name:"SL 100 takes off", mode:"Flight", how:"Lands at Changi Terminal 4 at 11:20 AM Singapore time.", tip:""}
+ ]}
+];
+
+const BEFORE = [
+  ["From Sat 19 Dec","Submit the Thailand Digital Arrival Card (TDAC) and save the QR code","All four. Free on tdac.immigration.go.th; ignore paid look-alike sites."],
+  ["By Mon 21 Dec","Check passports have 6+ months left; Jerry and Benjamin pack their Singapore pass cards","Vietnam and Singapore passports are both visa-free for 30 days."],
+  ["By Mon 21 Dec","Book the costume slot at Wat Arun for Wed 23, about 3 PM",""],
+  ["By Mon 21 Dec","Change about 7,000 THB each, in small notes",""],
+  ["By Mon 21 Dec","Install Grab and Bolt, add a card, switch on overseas card use",""],
+  ["By Mon 21 Dec","Set up eSIM or roaming, download offline Google Maps for Bangkok, buy travel insurance",""],
+  ["By Mon 21 Dec","Tell the host we arrive around 12:30 AM; decide on the 450 THB pickup","Ask whether they take PromptPay QR."],
+  ["Tue 22, 6:40 PM","At Changi Terminal 4 for check-in","Counters close about 1 hour before departure."],
+  ["From Sat 26 Dec","Submit the SG Arrival Card for the flight home (MyICA app)","All four of us, citizens and pass holders."],
+  ["Sun 27, night","Pre-book the 4:45 AM ride, weigh bags, set two alarms",""]
+];
+const PACK = [
+  ["Passport, and the Singapore pass card if you have one",""],
+  ["TDAC QR screenshot, flight and Airbnb screenshots, saved offline",""],
+  ["Baht in small notes, a card with overseas use on, a QR banking app",""],
+  ["Phone, eSIM active, Grab and Bolt ready","You need data at the airport at midnight."],
+  ["Power bank: max two, under 100 Wh, hand luggage only","No use on the plane."],
+  ["Travel adapter","Singapore 3-pin plugs don't fit Thai sockets."],
+  ["Temple outfit: shoulders and knees covered","Grand Palace turns people away for this."],
+  ["Comfortable walking shoes plus slip-ons","Shoes come off at every temple."],
+  ["Light jacket","Cold malls and trains, 21°C at dawn."],
+  ["Sunscreen, mosquito repellent, personal medicine",""],
+  ["Hair ties, clips, your own makeup for the costume shoot",""],
+  ["A foldable bag for Chatuchak","Cabin limit is 7 kg on the way home."]
+];
+const BUDGET = [
+  ["Getting around: airport rides, trains, boats, Grab shares",1400],
+  ["Food and drinks, 5 days",3500],
+  ["Grand Palace, Wat Arun, Wat Pho, Jim Thompson, Erawan",1750],
+  ["Costume, malai garland, Artist House workshop, a Tichuca drink",1470],
+  ["eSIM or data",250],
+  ["Shopping and souvenirs",2500],
+  ["Buffer",1000]
+];
+const PHRASES = [
+  ["Hello","Sawasdee krub / ka","สวัสดีครับ / ค่ะ"],
+  ["Thank you","Khop khun krub / ka","ขอบคุณครับ / ค่ะ"],
+  ["How much?","Tao rai?","เท่าไหร่"],
+  ["A little cheaper?","Lot noi dai mai?","ลดหน่อยได้ไหม"],
+  ["Not spicy","Mai phet","ไม่เผ็ด"],
+  ["A little spicy","Phet nit noi","เผ็ดนิดหน่อย"],
+  ["Delicious","Aroi","อร่อย"],
+  ["The bill, please","Check bin","เช็คบิล"],
+  ["No problem","Mai pen rai","ไม่เป็นไร"]
+];
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bkk = iso => new Date(iso + ":00+07:00");
+const loc = s => s.place ? s.place : (s.lat ? s : null);
+const navTarget = s => { const p = loc(s); if (!p) return null; return (p === HOME || p === DMK) ? p : {name:s.name, pid:s.pid}; };
+function navUrl(p){ const q = p.q || p.name; return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q) + "&destination_place_id=" + p.pid; }
+function dayRouteUrl(day){
+  let from, to, mids = [];
+  if (day.route){ from = day.route.from; to = day.route.to; }
+  else {
+    const pts = day.stops.map(loc).filter(Boolean).filter(p => p !== HOME);
+    from = HOME; to = pts[pts.length-1]; mids = pts.slice(0,-1);
+  }
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + encodeURIComponent(from.q||from.name) + "&origin_place_id=" + from.pid +
+          "&destination=" + encodeURIComponent(to.q||to.name) + "&destination_place_id=" + to.pid;
+  if (mids.length) u += "&waypoints=" + mids.map(p => encodeURIComponent(p.name)).join("%7C") + "&waypoint_place_ids=" + mids.map(p => p.pid).join("%7C");
+  return u;
+}
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("bkk26-checks") || "{}"); } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem("bkk26-checks", JSON.stringify(v)); } catch(e){} }
+};
+
+/* ================= map ================= */
+const map = L.map("map", {zoomControl:true, scrollWheelZoom:false});
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  maxZoom:19, subdomains:"abcd",
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+let layer = L.layerGroup().addTo(map);
+let markers = {};
+
+function pinIcon(label, color, cls){
+  return L.divIcon({className:"", iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-16],
+    html:'<div class="pin '+(cls||"")+'" style="--c:'+color+'">'+label+'</div>'});
+}
+
+function drawMap(day){
+  layer.clearLayers(); markers = {};
+  const pts = [];
+  const homeM = L.marker([HOME.lat,HOME.lng], {icon:pinIcon("Home", day.color, "home"), zIndexOffset:-100})
+      .bindPopup("<b>"+esc(HOME.name)+"</b><br>Search \u201cWhite &amp; Tan Cafe\u201d in Google Maps.");
+  layer.addLayer(homeM);
+  if (!day.route) pts.push([HOME.lat,HOME.lng]);
+  let n = 0;
+  day.stops.forEach((s,i) => {
+    const p = loc(s); if (!p) return;
+    if (p === HOME){ markers[i] = homeM; pts.push([HOME.lat,HOME.lng]); return; }
+    let label, cls;
+    if (p === DMK){ label = "DMK"; cls = "air"; } else { n++; label = n; }
+    const m = L.marker([p.lat,p.lng], {icon:pinIcon(label, day.color, cls)})
+      .bindPopup("<b>"+esc(s.name)+"</b><br>"+esc(s.t)+"<br><a href=\""+navUrl(navTarget(s))+"\" target=\"_blank\" rel=\"noopener\">Directions in Google Maps</a>");
+    m.on("click", () => selectStop(day, i, false));
+    layer.addLayer(m); markers[i] = m;
+    pts.push([p.lat,p.lng]);
+  });
+  if (pts.length > 1) layer.addLayer(L.polyline(pts, {color:day.color, weight:4, opacity:.85, dashArray:"2 9", lineCap:"round"}));
+  const all = pts.length ? pts : [[HOME.lat,HOME.lng]];
+  if (day.route) all.push([day.route.from.lat, day.route.from.lng], [day.route.to.lat, day.route.to.lng]);
+  map.fitBounds(L.latLngBounds(all).pad(0.18), {maxZoom:15});
+}
+
+/* ================= day panel ================= */
+let current = null;
+function renderDay(key, opts){
+  const day = DAYS.find(d => d.key === key) || DAYS[1];
+  current = day;
+  document.querySelectorAll(".day-tab").forEach(b => b.setAttribute("aria-selected", b.dataset.key === day.key ? "true" : "false"));
+  let n = 0;
+  const items = day.stops.map((s,i) => {
+    const p = loc(s);
+    let num = "";
+    if (p && p !== HOME && p !== DMK){ n++; num = n; }
+    else if (p === HOME) num = "⌂";
+    else if (p === DMK) num = "✈";
+    else num = "·";
+    const navBtn = p ? '<a class="btn small" target="_blank" rel="noopener" href="'+navUrl(navTarget(s))+'" onclick="event.stopPropagation()">Directions</a>' : "";
+    const vids = (s.vids||[]);
+    const vidBtn = vids.length ? '<button class="btn small tt" data-vids="'+i+'" onclick="event.stopPropagation();showVids('+i+',this)">Watch on TikTok ('+vids.length+')</button>' : "";
+    return '<li class="stop'+(p?"":" nopin")+'" id="stop-'+i+'">'+
+      '<span class="dot" aria-hidden="true">'+num+'</span>'+
+      '<div class="card" tabindex="0" role="button" aria-label="Show '+esc(s.name)+' on the map" onclick="selectStop(current,'+i+',true)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStop(current,'+i+',true)}">'+
+        '<div class="time">'+esc(s.t)+'</div>'+
+        '<h4>'+esc(s.name)+'</h4>'+
+        '<p class="how"><span class="mode '+s.mode+'">'+s.mode+'</span><span>'+esc(s.how)+'</span></p>'+
+        (s.tip ? '<p class="tip">'+esc(s.tip)+'</p>' : '')+
+        ((navBtn||vidBtn) ? '<div class="acts">'+navBtn+vidBtn+'</div>' : '')+
+        '<div class="tiktok" id="vids-'+i+'" hidden></div>'+
+      '</div></li>';
+  }).join("");
+  $("#daypanel").innerHTML =
+    '<div class="dayhead" style="--c:'+day.color+'"><h3>'+esc(day.t1)+': '+esc(day.title)+'</h3><p>'+esc(day.blurb)+'</p>'+
+    '<div class="row"><a class="btn dark small" target="_blank" rel="noopener" href="'+dayRouteUrl(day)+'">Open the day in Google Maps</a></div></div>'+
+    '<ol class="line" style="--c:'+day.color+'">'+items+'</ol>';
+  drawMap(day);
+  if (!(opts && opts.keepHash)) history.replaceState(null, "", "#" + day.key);
+}
+
+function selectStop(day, i, fromList){
+  document.querySelectorAll(".stop.active").forEach(e => e.classList.remove("active"));
+  const li = document.getElementById("stop-"+i);
+  if (li) li.classList.add("active");
+  const m = markers[i];
+  if (m){
+    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), {duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .6});
+    m.openPopup();
+  }
+  if (!fromList && li) li.scrollIntoView({behavior:"smooth", block:"center"});
+}
+window.selectStop = selectStop;
+
+function showVids(i, btn){
+  const box = document.getElementById("vids-"+i);
+  const s = current.stops[i];
+  if (!box.hidden){ box.hidden = true; box.innerHTML = ""; btn.textContent = "Watch on TikTok ("+s.vids.length+")"; return; }
+  box.innerHTML = s.vids.map(v =>
+    '<figure><iframe loading="lazy" allow="fullscreen; encrypted-media" title="TikTok by @'+esc(v[0])+'" src="https://www.tiktok.com/player/v1/'+v[1]+'?description=1&music_info=0&rel=0"></iframe>'+
+    '<figcaption>'+esc(v[2])+'<br><a target="_blank" rel="noopener" href="https://www.tiktok.com/@'+esc(v[0])+'/video/'+v[1]+'">@'+esc(v[0])+' on TikTok</a></figcaption></figure>'
+  ).join("");
+  box.hidden = false; btn.textContent = "Hide videos";
+}
+window.showVids = showVids;
+
+/* day tabs */
+$("#days").innerHTML = DAYS.map(d =>
+  '<button class="day-tab" role="tab" data-key="'+d.key+'" style="--c:'+d.color+'" aria-selected="false">'+
+  '<span class="badge">'+d.badge+'</span><span><span class="t1">'+esc(d.t1)+'</span><span class="t2">'+esc(d.t2)+'</span></span></button>'
+).join("");
+$("#days").addEventListener("click", e => {
+  const b = e.target.closest(".day-tab"); if (!b) return;
+  renderDay(b.dataset.key);
+});
+
+/* ================= now / next ================= */
+const FLAT = DAYS.flatMap(d => d.stops.map((s,i) => ({day:d, i, s, at:bkk(s.at)})));
+function fmtGap(ms){
+  const m = Math.round(ms/60000);
+  if (m < 60) return m + " min";
+  const h = Math.floor(m/60), d = Math.floor(h/24);
+  if (d >= 1) return d + (d===1?" day ":" days ") + (h%24) + " h";
+  return h + " h " + (m%60) + " min";
+}
+function dayKeyFor(now){
+  const f = FLAT.find(x => x.at > now);
+  return f ? f.day.key : "dep";
+}
+function nowNext(){
+  const now = new Date();
+  const first = FLAT[0].at, last = FLAT[FLAT.length-1].at;
+  const nx = FLAT.find(x => x.at > now);
+  const row = $("#nn-row");
+  if (now < first){
+    $("#nn-k").textContent = "Wheels up in " + fmtGap(bkk("2026-12-22T20:40") - now);
+    $("#nn-title").textContent = "Check in at Changi T4 by 6:40 PM";
+    $("#nn-when").textContent = "Tuesday 22 December. Submit the TDAC arrival card before then.";
+    row.innerHTML = '<a class="btn small" href="#before">Before-we-fly list</a><a class="btn small ghost" href="#arr" onclick="renderDay(\'arr\');">Arrival night</a>';
+    return;
+  }
+  if (!nx){
+    $("#nn-k").textContent = "Trip done";
+    $("#nn-title").textContent = "Home again";
+    $("#nn-when").textContent = "SL 100 landed at Changi at 11:20 AM on 28 December.";
+    row.innerHTML = '<a class="btn small" href="#plan">Look back at the plan</a>';
+    return;
+  }
+  $("#nn-k").textContent = "Up next, in " + fmtGap(nx.at - now);
+  $("#nn-title").textContent = nx.s.name;
+  $("#nn-when").textContent = nx.day.t1 + ", " + nx.s.t + ". " + nx.s.how;
+  const p = loc(nx.s);
+  row.innerHTML = '<button class="btn small" onclick="renderDay(\''+nx.day.key+'\');selectStop(current,'+nx.i+',false);document.getElementById(\'plan\').scrollIntoView()">Show on map</button>' +
+    (p ? '<a class="btn small ghost" target="_blank" rel="noopener" href="'+navUrl(navTarget(nx.s))+'">Directions</a>' : '');
+}
+
+/* ================= lists ================= */
+function renderChecks(name, rows, fmt){
+  const st = store.get();
+  const ul = document.querySelector('[data-list="'+name+'"]');
+  ul.innerHTML = rows.map((r,i) => {
+    const id = name+"-"+i, on = !!st[id];
+    return '<li class="'+(on?"done":"")+'"><input type="checkbox" id="'+id+'" '+(on?"checked":"")+'><label for="'+id+'">'+fmt(r)+'</label></li>';
+  }).join("");
+  const upd = () => {
+    const s = store.get(); let c = 0;
+    ul.querySelectorAll("input").forEach(x => { s[x.id] = x.checked; x.closest("li").classList.toggle("done", x.checked); if (x.checked) c++; });
+    store.set(s);
+    document.querySelector('[data-progress="'+name+'"]').textContent = c + " of " + rows.length + " done";
+  };
+  ul.addEventListener("change", upd); upd();
+}
+renderChecks("before", BEFORE, r => '<span class="when">'+esc(r[0])+'</span>'+esc(r[1])+(r[2]?'<span class="note">'+esc(r[2])+'</span>':''));
+renderChecks("pack", PACK, r => esc(r[0])+(r[1]?'<span class="note">'+esc(r[1])+'</span>':''));
+
+const tot = BUDGET.reduce((a,b) => a+b[1], 0);
+$("#budget").innerHTML = BUDGET.map(b => '<tr><td>'+esc(b[0])+'</td><td class="n">'+b[1].toLocaleString("en-US")+'</td></tr>').join("") +
+  '<tr class="total"><td>Total, about S$'+Math.round(tot/25.5)+'</td><td class="n">'+tot.toLocaleString("en-US")+'</td></tr>';
+$("#phrases").innerHTML = PHRASES.map(p => '<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td><td lang="th">'+esc(p[2])+'</td></tr>').join("");
+
+/* ================= start ================= */
+const hashKey = location.hash.slice(1);
+const startKey = DAYS.some(d => d.key === hashKey) ? hashKey : (() => {
+  const now = new Date();
+  if (now < FLAT[0].at) return "d1";
+  return dayKeyFor(now);
+})();
+renderDay(startKey, {keepHash: !DAYS.some(d => d.key === hashKey)});
+nowNext(); setInterval(nowNext, 60000);
+window.addEventListener("resize", () => map.invalidateSize());
+</script>
+</body>
+</html>
