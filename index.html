@@ -137,6 +137,26 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.total td{font-weight:600;border-bottom:0}
 
 .phr td:nth-child(3){font-size:17px}
+
+/* ---------- small polish ---------- */
+.stop .card,.dayhead,.panel{box-shadow:0 1px 2px rgba(28,26,58,.04),0 4px 14px rgba(28,26,58,.04)}
+.btn{min-height:36px;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.mapbtn,.only-m{display:none}
+
+/* ---------- send this day ---------- */
+.share{margin:6px 0 0 0;background:var(--card);border:1.5px solid var(--rule);border-top:5px solid var(--c);border-radius:var(--radius-l);padding:16px 18px 18px;scroll-margin-top:130px}
+.share h3{margin:0;font:600 21px/1.2 var(--display)}
+.share .sub{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.share .opts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.share .opts label{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:var(--paper);border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer}
+.share .opts input{width:18px;height:18px;margin:0;accent-color:var(--c)}
+.share pre{margin:0 0 12px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--paper);border-radius:12px;padding:12px 14px;font:14px/1.5 var(--body);color:var(--ink);-webkit-user-select:text;user-select:text}
+.share .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.share .row .btn{font-size:15px;padding:10px 16px}
+.btn.copied{background:#0B8A5F !important;color:#fff !important}
+.toast{position:fixed;left:50%;width:max-content;max-width:calc(100vw - 32px);text-align:center;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font:500 15px var(--display);padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s;z-index:3000}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 footer a{color:var(--ink)}
 
@@ -149,18 +169,52 @@ footer a{color:var(--ink)}
 .leaflet-popup-content b{font:600 15px var(--display)}
 
 @media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr}
-  .plan{grid-template-columns:1fr}
-  .mapbox{position:sticky;top:52px;z-index:500;background:var(--paper);padding-bottom:6px}
-  #map{height:38vh;min-height:250px}
+  html{scroll-padding-top:124px}
+  .hero{padding:18px 0 22px}
+  .hero .wrap{grid-template-columns:1fr;gap:18px}
+  .hero h1{font-size:clamp(56px,17vw,96px)}
+  .hero .sub{margin-top:8px}
+  section.block{padding:26px 0 4px}
+  /* day picker sticks under the nav so you can switch days anywhere */
+  .days{position:sticky;top:52px;z-index:1100;background:var(--paper);margin:0 -18px;padding:8px 18px 10px;scrollbar-width:none;box-shadow:0 6px 10px -8px rgba(28,26,58,.25)}
+  .days::-webkit-scrollbar{display:none}
+  .day-tab{padding:4px 12px 4px 4px;gap:8px}
+  .day-tab .badge{width:30px;height:30px;font-size:14px}
+  .plan{grid-template-columns:1fr;gap:14px;margin-top:6px}
+  .mapbox{position:relative;top:auto;scroll-margin-top:124px}
+  #map{height:300px;min-height:0;transition:height .25s}
+  .mapbox.big #map{height:68vh}
+  .mapbtn{display:inline-flex;position:absolute;right:10px;top:10px;z-index:1001;box-shadow:0 2px 8px rgba(28,26,58,.3)}
   .mapnote{display:none}
+  .only-m{display:inline-flex}
   .grid2{grid-template-columns:1fr}
+  .tiktok{grid-template-columns:1fr;max-width:340px}
+  .share{scroll-margin-top:124px}
 }
 @media (max-width:520px){
   .wrap{padding:0 12px}
-  .stop{padding-left:52px}
-  .line:before{left:17px}
-  .stop .dot{left:2px}
+  .days{margin:0 -12px;padding:8px 12px 10px}
+  .stop{padding-left:46px;padding-bottom:12px}
+  .line:before{left:15px;width:5px}
+  .stop .dot{left:0;width:34px;height:34px;font-size:14px}
+  .stop .card{padding:12px 13px 13px}
+  .stop h4{font-size:18px}
+  .stop .how,.stop .tip{font-size:14.5px}
+  .stop .acts .btn{flex:1 1 auto;justify-content:center;min-height:40px}
+  .dayhead{padding:14px 15px}
+  .dayhead h3{font-size:21px}
+  .dayhead .row .btn{flex:1 1 auto;justify-content:center;min-height:40px}
+  .panel{padding:15px 15px}
+  .share{padding:14px 14px 16px}
+  .share .row .btn{flex:1 1 0;justify-content:center;min-height:44px}
+  /* phrase table becomes stacked cards */
+  .phr thead{display:none}
+  .phr tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .phr tr:last-child{border-bottom:0}
+  .phr td{border:0;padding:0}
+  .phr td:nth-child(1){font-weight:600}
+  .phr td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted)}
+  .phr td:nth-child(3){grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right}
 }
 </style>
 </head>
@@ -204,6 +258,7 @@ footer a{color:var(--ink)}
       <div class="plan">
         <div class="mapbox">
           <div id="map" role="region" aria-label="Map of the selected day"></div>
+          <button class="btn small dark mapbtn" id="mapsize" type="button" aria-pressed="false">Bigger map</button>
           <p class="mapnote">Dashed lines show the order of stops, not the road route. For directions, use the Google Maps buttons.</p>
         </div>
         <div id="daypanel"></div>
@@ -325,10 +380,11 @@ footer a{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p>Opening hours, prices and entry rules were checked on 19–21 December 2026; check again on the day for anything that matters. Videos are other travellers' TikToks, shown with TikTok's own player. Map data © OpenStreetMap contributors, tiles © CARTO.</p>
+    <p>Opening hours, prices and entry rules were checked on 19–21 December 2026; check again on the day for anything that matters. Videos are other travellers' TikToks, shown with TikTok's own player. Map data and tiles © OpenStreetMap contributors.</p>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ================= data ================= */
@@ -458,6 +514,12 @@ function dayRouteUrl(day){
   if (mids.length) u += "&waypoints=" + mids.map(p => encodeURIComponent(p.name)).join("%7C") + "&waypoint_place_ids=" + mids.map(p => p.pid).join("%7C");
   return u;
 }
+const SITE = "https://anh-nguyenn.github.io/bangkok-trip-2026/";
+const isNarrow = () => matchMedia("(max-width:900px)").matches;
+function placeUrl(s){
+  const p = navTarget(s); if (!p) return "";
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || p.name) + "&query_place_id=" + p.pid;
+}
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem("bkk26-checks") || "{}"); } catch(e){ return {}; } },
   set(v){ try { localStorage.setItem("bkk26-checks", JSON.stringify(v)); } catch(e){} }
@@ -465,9 +527,9 @@ const store = {
 
 /* ================= map ================= */
 const map = L.map("map", {zoomControl:true, scrollWheelZoom:false});
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-  maxZoom:19, subdomains:"abcd",
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 let layer = L.layerGroup().addTo(map);
 let markers = {};
@@ -518,6 +580,7 @@ function renderDay(key, opts){
     else num = "·";
     const navBtn = p ? '<a class="btn small" target="_blank" rel="noopener" href="'+navUrl(navTarget(s))+'" onclick="event.stopPropagation()">Directions</a>' : "";
     const vids = (s.vids||[]);
+    const mapBtn = p ? '<button class="btn small only-m" onclick="event.stopPropagation();showOnMap('+i+')">Map</button>' : "";
     const vidBtn = vids.length ? '<button class="btn small tt" data-vids="'+i+'" onclick="event.stopPropagation();showVids('+i+',this)">Watch on TikTok ('+vids.length+')</button>' : "";
     return '<li class="stop'+(p?"":" nopin")+'" id="stop-'+i+'">'+
       '<span class="dot" aria-hidden="true">'+num+'</span>'+
@@ -526,14 +589,35 @@ function renderDay(key, opts){
         '<h4>'+esc(s.name)+'</h4>'+
         '<p class="how"><span class="mode '+s.mode+'">'+s.mode+'</span><span>'+esc(s.how)+'</span></p>'+
         (s.tip ? '<p class="tip">'+esc(s.tip)+'</p>' : '')+
-        ((navBtn||vidBtn) ? '<div class="acts">'+navBtn+vidBtn+'</div>' : '')+
+        ((navBtn||vidBtn) ? '<div class="acts">'+navBtn+mapBtn+vidBtn+'</div>' : '')+
         '<div class="tiktok" id="vids-'+i+'" hidden></div>'+
       '</div></li>';
   }).join("");
   $("#daypanel").innerHTML =
     '<div class="dayhead" style="--c:'+day.color+'"><h3>'+esc(day.t1)+': '+esc(day.title)+'</h3><p>'+esc(day.blurb)+'</p>'+
-    '<div class="row"><a class="btn dark small" target="_blank" rel="noopener" href="'+dayRouteUrl(day)+'">Open the day in Google Maps</a></div></div>'+
-    '<ol class="line" style="--c:'+day.color+'">'+items+'</ol>';
+    '<div class="row"><a class="btn dark small" target="_blank" rel="noopener" href="'+dayRouteUrl(day)+'">Open the day in Google Maps</a>'+
+    '<button class="btn small ghost" type="button" onclick="copyDay(this)">Copy day plan</button></div></div>'+
+    '<ol class="line" style="--c:'+day.color+'">'+items+'</ol>'+
+    '<section class="share" id="share" style="--c:'+day.color+'" aria-labelledby="share-h">'+
+      '<h3 id="share-h">Send this day to a friend</h3>'+
+      '<p class="sub">The '+esc(day.t1)+' plan as plain text, ready to paste into WhatsApp, Telegram or Messages.</p>'+
+      '<div class="opts">'+
+        '<label><input type="checkbox" data-opt="links"'+(shareOpts.links?' checked':'')+'> Google Maps links</label>'+
+        '<label><input type="checkbox" data-opt="tips"'+(shareOpts.tips?' checked':'')+'> Tips</label>'+
+      '</div>'+
+      '<pre id="share-text"></pre>'+
+      '<div class="row"><button class="btn dark" type="button" onclick="copyDay(this)">Copy text</button>'+
+      (navigator.share ? '<button class="btn ghost" type="button" onclick="shareDay()">Share…</button>' : '')+'</div>'+
+    '</section>';
+  $("#share-text").textContent = dayText(day);
+  $("#share").addEventListener("change", e => {
+    const k = e.target.dataset.opt; if (!k) return;
+    shareOpts[k] = e.target.checked;
+    try { localStorage.setItem("bkk26-share", JSON.stringify(shareOpts)); } catch(err){}
+    $("#share-text").textContent = dayText(current);
+  });
+  const tab = document.querySelector('.day-tab[data-key="'+day.key+'"]');
+  if (tab){ const strip = $("#days"); strip.scrollLeft = tab.offsetLeft - strip.offsetLeft - (strip.clientWidth - tab.offsetWidth)/2; }
   drawMap(day);
   if (!(opts && opts.keepHash)) history.replaceState(null, "", "#" + day.key);
 }
@@ -563,6 +647,67 @@ function showVids(i, btn){
 }
 window.showVids = showVids;
 
+/* ================= send a day ================= */
+let shareOpts = {links:true, tips:true};
+try { Object.assign(shareOpts, JSON.parse(localStorage.getItem("bkk26-share") || "{}")); } catch(e){}
+const MODE_EMOJI = {Grab:"🚕", Walk:"🚶", MRT:"🚇", BTS:"🚝", Ferry:"⛴️", Flight:"✈️"};
+function dayText(day){
+  const o = shareOpts, out = [];
+  out.push("🇹🇭 Bangkok · " + day.t1 + " Dec: " + day.title);
+  out.push(day.blurb, "");
+  day.stops.forEach((s,i) => {
+    out.push((i+1) + ". " + s.t + " · " + s.name);
+    out.push((MODE_EMOJI[s.mode] || "➡️") + " " + s.how);
+    if (o.tips && s.tip) out.push("💡 " + s.tip);
+    if (o.links && loc(s)) out.push("📍 " + placeUrl(s));
+    out.push("");
+  });
+  if (o.links) out.push("🗺️ The whole day in Google Maps: " + dayRouteUrl(day));
+  out.push("Full plan with the map: " + SITE + "#" + day.key);
+  return out.join("\n");
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1800);
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly",""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch(err){}
+    ta.remove(); return ok;
+  }
+}
+async function copyDay(btn){
+  const ok = await copyText(dayText(current));
+  if (ok){
+    toast("Copied " + current.t1 + " plan. Paste it in your chat.");
+    if (btn){ const old = btn.textContent; btn.textContent = "Copied ✓"; btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1800); }
+  } else {
+    toast("Couldn't copy. Long-press the text to select it.");
+    $("#share").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+async function shareDay(){
+  try { await navigator.share({title:"Bangkok, " + current.t1 + " Dec", text: dayText(current)}); } catch(e){}
+}
+window.copyDay = copyDay; window.shareDay = shareDay;
+
+function showOnMap(i){
+  selectStop(current, i, true);
+  document.querySelector(".mapbox").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+}
+window.showOnMap = showOnMap;
+$("#mapsize").addEventListener("click", e => {
+  const box = document.querySelector(".mapbox"), big = box.classList.toggle("big");
+  e.currentTarget.textContent = big ? "Smaller map" : "Bigger map";
+  e.currentTarget.setAttribute("aria-pressed", big);
+  setTimeout(() => map.invalidateSize(), 300);
+});
+
 /* day tabs */
 $("#days").innerHTML = DAYS.map(d =>
   '<button class="day-tab" role="tab" data-key="'+d.key+'" style="--c:'+d.color+'" aria-selected="false">'+
@@ -571,6 +716,9 @@ $("#days").innerHTML = DAYS.map(d =>
 $("#days").addEventListener("click", e => {
   const b = e.target.closest(".day-tab"); if (!b) return;
   renderDay(b.dataset.key);
+  /* if you switched days from deep in the list, go back to the top of the new day */
+  const top = document.querySelector(".plan").getBoundingClientRect().top;
+  if (top < 0) document.querySelector(isNarrow() ? ".mapbox" : "#plan").scrollIntoView({block:"start"});
 });
 
 /* ================= now / next ================= */
