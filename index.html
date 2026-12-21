@@ -136,7 +136,6 @@ th{font:500 14px var(--display);color:var(--muted)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.total td{font-weight:600;border-bottom:0}
 
-.phr td:nth-child(3){font-size:17px}
 
 /* ---------- small polish ---------- */
 .btn{min-height:36px;transition:transform .1s}
@@ -162,6 +161,16 @@ tr.total td{font-weight:600;border-bottom:0}
 .btn.copied{background:#0B8A5F !important;color:#fff !important}
 .toast{position:fixed;left:50%;width:max-content;max-width:calc(100vw - 32px);text-align:center;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font:500 15px var(--display);padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s;z-index:3000}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.phr-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.phrase{padding:11px 0;border-bottom:1px solid var(--rule)}
+.phrase:last-child{border-bottom:0;padding-bottom:0}
+.phrase .thai{font:500 23px/1.35 var(--display)}
+.phrase .say{font-size:15px;margin-top:2px}
+.phrase .say span{display:inline-block;min-width:52px;color:var(--muted);font-size:13px}
+.phrase .say b{font-weight:600}
+.phrase .mean{font-size:14px;color:var(--muted);margin-top:3px}
+.phrase .note{font-size:14px;margin-top:3px;color:#3C3E57}
+.credit{font-size:13px;color:var(--muted);margin:12px 2px 0}
 footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 footer a{color:var(--ink)}
 
@@ -347,13 +356,9 @@ footer a{color:var(--ink)}
   <section class="block" id="thai">
     <div class="wrap">
       <h2>A little Thai <span class="th" lang="th">พูดไทย</span></h2>
-      <p class="lede">Men end polite sentences with krub, women with ka.</p>
-      <div class="panel">
-        <table class="phr">
-          <thead><tr><th>English</th><th>Say it</th><th>Thai</th></tr></thead>
-          <tbody id="phrases"></tbody>
-        </table>
-      </div>
+      <p class="lede">End polite sentences with <b>ka</b> if you're a woman, <b>krub</b> if you're a man. "Say it" is the English-style spelling; "Đọc" is the Vietnamese-style one.</p>
+      <div class="phr-groups" id="phrases"></div>
+      <p class="credit">Vietnamese spellings follow TikTok lessons by Chế Karn Thailand, Đi Cùng Diệu Hường and @nghienthailancunghieu.</p>
     </div>
   </section>
 
@@ -489,15 +494,28 @@ const BUDGET = [
   ["Buffer",1000]
 ];
 const PHRASES = [
-  ["Hello","Sawasdee krub / ka","สวัสดีครับ / ค่ะ"],
-  ["Thank you","Khop khun krub / ka","ขอบคุณครับ / ค่ะ"],
-  ["How much?","Tao rai?","เท่าไหร่"],
-  ["A little cheaper?","Lot noi dai mai?","ลดหน่อยได้ไหม"],
-  ["Not spicy","Mai phet","ไม่เผ็ด"],
-  ["A little spicy","Phet nit noi","เผ็ดนิดหน่อย"],
-  ["Delicious","Aroi","อร่อย"],
-  ["The bill, please","Check bin","เช็คบิล"],
-  ["No problem","Mai pen rai","ไม่เป็นไร"]
+ {g:"Everyday", items:[
+  {th:"สวัสดีครับ / ค่ะ", say:"Sawasdee krub / ka", doc:"Xa-wát-đi khráp / kha", en:"Hello", vi:"Xin chào"},
+  {th:"ขอบคุณครับ / ค่ะ", say:"Khop khun krub / ka", doc:"Khọp-khun kháp / kha", en:"Thank you", vi:"Cảm ơn"},
+  {th:"ขอโทษครับ / ค่ะ", say:"Khor thot krub / ka", doc:"Khỏ-thôt kháp / kha", en:"Excuse me, sorry", vi:"Xin lỗi"},
+  {th:"สบายดีไหม", say:"Sabai dee mai?", doc:"Sa bai đi máy?", en:"How are you?", vi:"Bạn khoẻ không?"},
+  {th:"ไม่เข้าใจ", say:"Mai khao jai", doc:"Mai khâo-chai", en:"I don't understand", vi:"Tôi không hiểu"},
+  {th:"ไม่เป็นไร", say:"Mai pen rai", doc:"Mai pên rai", en:"No problem, never mind", vi:"Không sao"}
+ ]},
+ {g:"Eating out", items:[
+  {th:"พี่คะ / พี่ครับ", say:"Pee ka / Pee krub", doc:"P'ii khá", en:"Calling staff about your age", vi:"Anh / chị ơi", note:"Older woman: ป้าคะ, paa ka (Bác gái ơi). Older man: ลุงคะ, lung ka (Bác trai ơi)."},
+  {th:"ขอเมนูหน่อยค่ะ", say:"Khor menu noi ka", doc:"Khỏo menu nòoi kha", en:"Can I see the menu, please?", vi:"Cho xin menu", note:"ขอ (khỏo) + anything means “can I have…”."},
+  {th:"เอาอันนี้ + number", say:"Ao an nee + number", doc:"Au ăn ní + số", en:"I'll take this one, [number] of them", vi:"Lấy cái này + số", note:"1 nueng, 2 song, 3 sam, 4 si, 5 ha."},
+  {th:"ไม่เผ็ด", say:"Mai phet", doc:"Mai phẹt", en:"Not spicy", vi:"Không cay"},
+  {th:"เผ็ดนิดหน่อย", say:"Phet nit noi", doc:"Phẹt nít nòi", en:"A little spicy", vi:"Cay một chút"},
+  {th:"อร่อย", say:"Aroi", doc:"A-ròi", en:"Delicious", vi:"Ngon"},
+  {th:"เก็บตังค์ด้วยค่ะ", say:"Kep tang duay ka", doc:"Kệp tăng đuôi kha", en:"The bill, please", vi:"Tính tiền", note:"Or simply เช็คบิล, check bin."}
+ ]},
+ {g:"Shopping and photos", items:[
+  {th:"เท่าไรคะ / ครับ", say:"Tao rai ka / krub?", doc:"Thau ray khá?", en:"How much is it?", vi:"Bao nhiêu tiền?"},
+  {th:"ลดหน่อยได้ไหม", say:"Lot noi dai mai?", doc:"Lốt nòi đai mái?", en:"Can you lower the price a little?", vi:"Bớt chút được không?"},
+  {th:"สวยมาก", say:"Suay mak", doc:"Suổi ma", en:"So beautiful", vi:"Xinh quá", note:"For the costume photos at Wat Arun."}
+ ]}
 ];
 
 /* ================= helpers ================= */
@@ -788,7 +806,15 @@ renderChecks("pack", PACK, r => esc(r[0])+(r[1]?'<span class="note">'+esc(r[1])+
 const tot = BUDGET.reduce((a,b) => a+b[1], 0);
 $("#budget").innerHTML = BUDGET.map(b => '<tr><td>'+esc(b[0])+'</td><td class="n">'+b[1].toLocaleString("en-US")+'</td></tr>').join("") +
   '<tr class="total"><td>Total, about S$'+Math.round(tot/25.5)+'</td><td class="n">'+tot.toLocaleString("en-US")+'</td></tr>';
-$("#phrases").innerHTML = PHRASES.map(p => '<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td><td lang="th">'+esc(p[2])+'</td></tr>').join("");
+$("#phrases").innerHTML = PHRASES.map(g =>
+  '<div class="panel"><h3>'+esc(g.g)+'</h3>' + g.items.map(p =>
+    '<div class="phrase"><div class="thai" lang="th">'+esc(p.th)+'</div>'+
+    '<div class="say"><span>Say it</span><b>'+esc(p.say)+'</b></div>'+
+    '<div class="say" lang="vi"><span>Đọc</span><b>'+esc(p.doc)+'</b></div>'+
+    '<div class="mean">'+esc(p.en)+' / <span lang="vi">'+esc(p.vi)+'</span></div>'+
+    (p.note ? '<div class="note">'+esc(p.note)+'</div>' : '')+'</div>'
+  ).join("") + '</div>'
+).join("");
 
 /* ================= start ================= */
 const hashKey = location.hash.slice(1);
