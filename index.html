@@ -104,6 +104,14 @@ h2 .th{font-weight:400;color:var(--muted);font-size:.62em;margin-left:8px}
 .stop .acts .btn{background:var(--paper);color:var(--ink);font-weight:500;min-height:34px}
 .stop .acts .btn:hover{background:#E6E9F2}
 .opt-label{font-size:13px;color:var(--muted)}
+.alt{margin-top:12px;padding:11px 13px 12px;border:1.5px dashed var(--c);border-radius:14px;background:var(--paper)}
+.alt .k{display:block;font:500 13px var(--display);color:var(--muted)}
+.alt b{display:block;font:600 17px/1.25 var(--display);margin:1px 0 4px}
+.alt p{margin:0 0 4px;font-size:14.5px}
+.alt .tip{color:var(--muted);font-size:14px}
+.alt .acts{margin-top:8px}
+.alt .acts .btn{background:#fff}
+.pin.alt{background:#fff;color:var(--ink);border:3px dashed var(--c);font-size:11px;width:46px;border-radius:9px;white-space:nowrap}
 .tiktok{margin-top:10px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .tiktok figure{margin:0}
 .tiktok iframe{width:100%;aspect-ratio:9/16;max-height:560px;border:0;border-radius:14px;background:#000}
@@ -413,7 +421,10 @@ const DAYS = [
   {at:"2026-12-23T09:45", t:"9:45 AM", lat:13.7498558, lng:100.4915765, pid:"ChIJPzZsMU6Z4jARQUzvk913bCo", name:"The Grand Palace", mode:"Grab", how:"Grab or Bolt 15 min from home base. Or MRT Wat Mangkon to Sanam Chai (2 stops) and walk 15 min.", tip:"Covered shoulders and knees. 500 THB. Allow 2 hours. Ticket office shuts 3:30 PM."},
   {at:"2026-12-23T12:00", t:"12:00 PM", lat:13.7416831, lng:100.4963788, pid:"ChIJL-UmnhyZ4jARuwY-UTadgnI", name:"Pak Khlong Talat: lunch and a malai hair garland", mode:"Walk", how:"Walk 15 min south along Maha Rat Rd, or tuk-tuk 5 min.", tip:"The hair-garland stall is next to Mixue, about 120 THB, 9 AM to 6 PM, walk-in. For a sit-down garland-making class instead, White Lotus on Ban Mo Rd takes bookings."},
   {at:"2026-12-23T15:00", t:"3:00 PM", lat:13.7443301, lng:100.4869513, pid:"ChIJoQWvQZeZ4jARusPhswtUdFI", name:"Absolute Thai: costume rental", mode:"Ferry", how:"Walk 10 min to Tha Tien pier, cross-river ferry (about 5 THB), walk 5 min.", tip:"Book a slot, it's Christmas week. Lockers for bags. If you're wearing the garland, ask them to style around it.", vids:[["thesamtyler","7447365993019591943","Costume, hair, makeup and shoot from this same shop"],["beardedtravels","7566212260574563606","Couple's costume shoot at Wat Arun"]]},
-  {at:"2026-12-23T15:45", t:"3:45 PM", lat:13.7438652, lng:100.488444, pid:"ChIJaSv_6gaZ4jARnbiUVn6Z_YY", name:"Wat Arun in costume", mode:"Walk", how:"Walk 3 min from the costume shop.", tip:"Golden light from about 4:30 PM, sunset near 5:55 PM. Entry 200 THB, closes 6 PM."},
+  {at:"2026-12-23T15:45", t:"3:45 PM", lat:13.7438652, lng:100.488444, pid:"ChIJaSv_6gaZ4jARnbiUVn6Z_YY", name:"Wat Arun in costume", mode:"Walk", how:"Walk 3 min from the costume shop.", tip:"Golden light from about 4:30 PM, sunset near 5:55 PM. Entry 200 THB, closes 6 PM.",
+   alt:{name:"Wat Ratchabophit", q:"Wat Ratchabophit Sathitmahasimaram Ratchaworawihan", lat:13.7490287, lng:100.4971777,
+    how:"Same side of the river as the Grand Palace, 10–15 min walk east of it. Skip Absolute Thai and the ferry.",
+    tip:"Free entry, shoulders and knees covered. Costumes from Yak Thai Poshtel Cafe & Studio across the street (+66 91 789 2152); check prices and slots first, only one blog vouches for it. Hours differ by source (6 AM–6 PM or 8 AM–5 PM), so shoot before 5 PM. Wat Pho is a 10-min walk afterwards."}},
   {at:"2026-12-23T18:15", t:"6:15 PM", lat:13.7464237, lng:100.4927733, pid:"ChIJgcxFcQWZ4jARLsIR9Qia9H0", name:"Wat Pho", mode:"Ferry", how:"Return the costumes, ferry back to Tha Tien, walk 3 min.", tip:"The Reclining Buddha in the quiet evening hour. 300 THB. The first thing to skip if everyone's tired."},
   {at:"2026-12-23T20:00", t:"8:00 PM", lat:13.7373794, lng:100.5129349, pid:"ChIJ95Nh9yGZ4jARAjfcG2uIZFg", name:"Yaowarat Road: Chinatown night food", mode:"MRT", how:"MRT Sanam Chai to Wat Mangkon (2 stops). Walk 700 m home afterwards.", tip:"Neon, seafood, toasted buns, mango sticky rice. Busiest after 7 PM.", vids:[["friendsfromthailand","7321994721956596997","Street food walk on Yaowarat"]]}
  ]},
@@ -524,7 +535,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const bkk = iso => new Date(iso + ":00+07:00");
 const loc = s => s.place ? s.place : (s.lat ? s : null);
 const navTarget = s => { const p = loc(s); if (!p) return null; return (p === HOME || p === DMK) ? p : {name:s.name, pid:s.pid}; };
-function navUrl(p){ const q = p.q || p.name; return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q) + "&destination_place_id=" + p.pid; }
+function navUrl(p){ const q = p.q || p.name; return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q) + (p.pid ? "&destination_place_id=" + p.pid : ""); }
 function dayRouteUrl(day){
   let from, to, mids = [];
   if (day.route){ from = day.route.from; to = day.route.to; }
@@ -541,8 +552,9 @@ const SITE = "https://anh-nguyenn.github.io/bangkok-trip-2026/";
 const isNarrow = () => matchMedia("(max-width:900px)").matches;
 function placeUrl(s){
   const p = navTarget(s); if (!p) return "";
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || p.name) + "&query_place_id=" + p.pid;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.q || p.name) + (p.pid ? "&query_place_id=" + p.pid : "");
 }
+const altUrl = a => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.q || a.name);
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem("bkk26-checks") || "{}"); } catch(e){ return {}; } },
   set(v){ try { localStorage.setItem("bkk26-checks", JSON.stringify(v)); } catch(e){} }
@@ -580,6 +592,12 @@ function drawMap(day){
     m.on("click", () => selectStop(day, i, false));
     layer.addLayer(m); markers[i] = m;
     pts.push([p.lat,p.lng]);
+    if (s.alt){
+      const a = s.alt;
+      markers[i+"alt"] = L.marker([a.lat,a.lng], {icon:pinIcon("or "+n, day.color, "alt"), zIndexOffset:-50})
+        .bindPopup("<b>Or instead: "+esc(a.name)+"</b><br>Instead of "+esc(s.name)+"<br><a href=\""+navUrl(a)+"\" target=\"_blank\" rel=\"noopener\">Directions in Google Maps</a>");
+      layer.addLayer(markers[i+"alt"]);
+    }
   });
   if (pts.length > 1) layer.addLayer(L.polyline(pts, {color:day.color, weight:4, opacity:.85, dashArray:"2 9", lineCap:"round"}));
   const all = pts.length ? pts : [[HOME.lat,HOME.lng]];
@@ -612,6 +630,9 @@ function renderDay(key, opts){
         '<h4>'+esc(s.name)+'</h4>'+
         '<p class="how"><span class="mode '+s.mode+'">'+s.mode+'</span><span>'+esc(s.how)+'</span></p>'+
         (s.tip ? '<p class="tip">'+esc(s.tip)+'</p>' : '')+
+        (s.alt ? '<div class="alt"><span class="k">Or instead</span><b>'+esc(s.alt.name)+'</b><p>'+esc(s.alt.how)+'</p><p class="tip">'+esc(s.alt.tip)+'</p>'+
+          '<div class="acts"><a class="btn small" target="_blank" rel="noopener" href="'+navUrl(s.alt)+'" onclick="event.stopPropagation()">Directions</a>'+
+          '<button class="btn small" onclick="event.stopPropagation();showAlt('+i+')">Map</button></div></div>' : '')+
         ((navBtn||vidBtn) ? '<div class="acts">'+navBtn+mapBtn+vidBtn+'</div>' : '')+
         '<div class="tiktok" id="vids-'+i+'" hidden></div>'+
       '</div></li>';
@@ -683,6 +704,11 @@ function dayText(day){
     out.push((MODE_EMOJI[s.mode] || "➡️") + " " + s.how);
     if (o.tips && s.tip) out.push("💡 " + s.tip);
     if (o.links && loc(s)) out.push("📍 " + placeUrl(s));
+    if (s.alt){
+      out.push("🔁 Or instead: " + s.alt.name + ". " + s.alt.how);
+      if (o.tips) out.push("💡 " + s.alt.tip);
+      if (o.links) out.push("📍 " + altUrl(s.alt));
+    }
     out.push("");
   });
   if (o.links) out.push("🗺️ The whole day in Google Maps: " + dayRouteUrl(day));
@@ -724,6 +750,14 @@ function showOnMap(i){
   document.querySelector(".mapbox").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 }
 window.showOnMap = showOnMap;
+function showAlt(i){
+  const m = markers[i+"alt"]; if (!m) return;
+  document.querySelectorAll(".stop.active").forEach(e => e.classList.remove("active"));
+  map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), {duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .6});
+  m.openPopup();
+  if (isNarrow()) document.querySelector(".mapbox").scrollIntoView({behavior:"smooth", block:"start"});
+}
+window.showAlt = showAlt;
 $("#mapsize").addEventListener("click", e => {
   const box = document.querySelector(".mapbox"), big = box.classList.toggle("big");
   e.currentTarget.textContent = big ? "Smaller map" : "Bigger map";
