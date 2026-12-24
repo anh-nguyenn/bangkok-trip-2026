@@ -96,6 +96,7 @@ h2 .th{font-weight:400;color:var(--muted);font-size:.62em;margin-left:8px}
 .stop.active .card{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
 .stop .time{font:500 14px var(--display);color:var(--muted)}
 .stop h4{margin:1px 0 6px;font:600 19px/1.25 var(--display)}
+.stop.done h4{color:var(--muted)}
 .stop .how{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px;font-size:15px}
 .mode{flex:0 0 auto;font:600 11.5px/1 var(--body);letter-spacing:.02em;padding:5px 7px;border-radius:var(--radius-s);color:#fff;background:#6B6E86;margin-top:2px}
 .mode.MRT{background:#1F4FB5}.mode.BTS{background:#3C9A3F}.mode.Grab{background:#0B8A5F}.mode.Walk{background:#6B6E86}.mode.Ferry{background:#0E7C9A}.mode.Flight{background:#B8006A}
@@ -127,6 +128,7 @@ h2 .th{font-weight:400;color:var(--muted);font-size:.62em;margin-left:8px}
 .panel.hot{border-color:var(--taxi);box-shadow:0 0 0 2px var(--taxi) inset}
 .tag{display:inline-block;font:600 12.5px var(--body);padding:3px 8px;border-radius:var(--radius-s);background:#FFE3F1;color:#9B0055;margin-left:6px;vertical-align:2px}
 .tag.cash{background:#FFF3C9;color:#7A5A00}
+.tag.ok{background:#DDF3E6;color:#0A6B49}
 
 .checks{list-style:none;padding:0;margin:0}
 .checks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule)}
@@ -330,7 +332,7 @@ footer a{color:var(--ink)}
   <section class="block" id="money">
     <div class="wrap">
       <h2>Money <span class="th" lang="th">เงิน</span></h2>
-      <p class="lede">Budget is S$500 each for spending in Bangkok. At about 25.5 baht to the dollar that's roughly 12,750 THB. The plan below uses about 11,900 of it.</p>
+      <p class="lede">Budget is S$500 each for spending in Bangkok. At about 25.5 baht to the dollar that's roughly 12,750 THB. The plan below uses about 11,600 of it.</p>
       <div class="grid2">
         <div class="panel">
           <h3>Per person, estimated</h3>
@@ -404,54 +406,55 @@ const DMK  = {name:"Don Mueang Airport (DMK), Terminal 1", short:"DMK", lat:13.9
 /* at = Bangkok local time. vids = TikTok video ids found by search, with the creator handle. */
 const DAYS = [
  {key:"arr", badge:"✈", t1:"Tue 22", t2:"Fly in", color:"#6B6E86", title:"Fly in", blurb:"Evening flight, midnight ride to home base.", route:{from:DMK, to:HOME}, stops:[
-  {at:"2026-12-22T17:40", t:"6:40 PM Singapore time", name:"Check in at Changi Terminal 4", mode:"Flight", how:"Thai Lion Air counters close about 1 hour before departure.", tip:"Passports and TDAC QR codes ready. Power banks in hand luggage, max two each."},
-  {at:"2026-12-22T20:40", t:"9:40 PM Singapore time", name:"SL 105 takes off", mode:"Flight", how:"2 h 35 min. Bangkok is 1 hour behind Singapore.", tip:"No charging or using power banks on board."},
-  {at:"2026-12-22T23:15", t:"11:15 PM", place:DMK, name:"Land at Don Mueang, Terminal 1", mode:"Flight", how:"Immigration: passport plus the TDAC QR code.", tip:"Switch on your eSIM or roaming before you land."},
-  {at:"2026-12-23T00:15", t:"About 12:15 AM", place:HOME, name:"Ride to home base", mode:"Grab", how:"Grab or Bolt from the pickup point the app shows after customs, paid by card. Or the host's car (450 THB) if booked.", tip:"Four people with bags: choose a bigger car or book two. Message the host your arrival time."}
+  {at:"2026-12-22T17:40", done:true, t:"6:40 PM Singapore time", name:"Check in at Changi Terminal 4", mode:"Flight", how:"Thai Lion Air counters close about 1 hour before departure.", tip:"Passports and TDAC QR codes ready. Power banks in hand luggage, max two each."},
+  {at:"2026-12-22T20:40", done:true, t:"9:40 PM Singapore time", name:"SL 105 takes off", mode:"Flight", how:"2 h 35 min. Bangkok is 1 hour behind Singapore.", tip:"No charging or using power banks on board."},
+  {at:"2026-12-22T23:15", done:true, t:"11:15 PM", place:DMK, name:"Land at Don Mueang, Terminal 1", mode:"Flight", how:"Immigration: passport plus the TDAC QR code.", tip:"Switch on your eSIM or roaming before you land."},
+  {at:"2026-12-23T00:15", done:true, t:"About 12:15 AM", place:HOME, name:"Ride to home base", mode:"Grab", how:"Grab or Bolt from the pickup point the app shows after customs, paid by card. Or the host's car (450 THB) if booked.", tip:"Four people with bags: choose a bigger car or book two. Message the host your arrival time."}
  ]},
- {key:"d1", badge:"1", t1:"Wed 23", t2:"Old Town", color:"#C99500", title:"Old Town, garlands and Thai costume", blurb:"The Grand Palace, then Thai costume photos at Wat Ratchabophit and Wat Arun at sunset, Chinatown food at night.", stops:[
-  {at:"2026-12-23T09:45", t:"9:45 AM", lat:13.7498558, lng:100.4915765, pid:"ChIJPzZsMU6Z4jARQUzvk913bCo", name:"The Grand Palace", mode:"Grab", how:"Grab or Bolt 15 min from home base. Or MRT Wat Mangkon to Sanam Chai (2 stops) and walk 15 min.", tip:"Covered shoulders and knees. 500 THB. Allow 2 hours. Ticket office shuts 3:30 PM."},
-  {at:"2026-12-23T12:00", t:"12:00 PM", lat:13.7416831, lng:100.4963788, pid:"ChIJL-UmnhyZ4jARuwY-UTadgnI", q:"Pak Khlong Talat", name:"Pak Khlong Talat: lunch and a malai hair garland", mode:"Walk", how:"Walk 15 min south along Maha Rat Rd, or tuk-tuk 5 min.", tip:"The hair-garland stall is next to Mixue, about 120 THB, 9 AM to 6 PM, walk-in. For a sit-down garland-making class instead, White Lotus on Ban Mo Rd takes bookings."},
-  {at:"2026-12-23T13:30", t:"1:30 PM", lat:13.7484444, lng:100.4979453, q:"Yakthai Poshtel", name:"Yak Thai Poshtel Cafe & Studio: costume rental", mode:"Grab", how:"Grab or Bolt 5 min, or walk 15 min north.", tip:"Message +66 91 789 2152 to book, and ask the price and how late you can return the costumes (you'll bring them back around 7:15 PM). Only one blog vouches for this shop; backup is Absolute Thai next to Wat Arun. If you're wearing the garland, ask them to style around it."},
-  {at:"2026-12-23T14:45", t:"2:45 PM", lat:13.7490287, lng:100.4971777, q:"Wat Ratchabophit Sathitmahasimaram Ratchaworawihan", name:"Wat Ratchabophit in costume", mode:"Walk", how:"Walk 2 min across the street.", tip:"Free entry, photos allowed. Hours differ by source (6 AM–6 PM or 8 AM–5 PM), so this is the slot to keep early."},
-  {at:"2026-12-23T16:15", t:"4:15 PM", lat:13.7438652, lng:100.488444, pid:"ChIJaSv_6gaZ4jARnbiUVn6Z_YY", q:"Wat Arun", name:"Wat Arun at sunset, still in costume", mode:"Ferry", how:"Grab 5 min or walk 15 min to Tha Tien pier, cross-river ferry (about 5 THB), walk 5 min.", tip:"Golden light from about 4:30 PM, sunset near 5:55 PM. Entry 200 THB, closes 6 PM.", vids:[["beardedtravels","7566212260574563606","Couple's costume shoot at Wat Arun"]]},
-  {at:"2026-12-23T18:15", t:"6:15 PM", lat:13.7464237, lng:100.4927733, pid:"ChIJgcxFcQWZ4jARLsIR9Qia9H0", name:"Wat Pho", mode:"Ferry", how:"Ferry back to Tha Tien, walk 3 min.", tip:"The Reclining Buddha in the quiet evening hour. 300 THB. The first thing to skip if everyone's tired."},
-  {at:"2026-12-23T19:15", t:"7:15 PM", lat:13.7484444, lng:100.4979453, q:"Yakthai Poshtel", name:"Return the costumes at Yak Thai", mode:"Walk", how:"Walk 15 min, or Grab 5 min.", tip:"If the shop closes before this, return them between Wat Arun and Wat Pho instead."},
-  {at:"2026-12-23T19:45", t:"7:45 PM", lat:13.7373794, lng:100.5129349, pid:"ChIJ95Nh9yGZ4jARAjfcG2uIZFg", q:"Yaowarat Road", name:"Yaowarat Road: Chinatown night food", mode:"MRT", how:"Walk 5 min to MRT Sam Yot, 1 stop to Wat Mangkon. Walk 700 m home afterwards.", tip:"Neon, seafood, toasted buns, mango sticky rice. Busiest after 7 PM.", vids:[["friendsfromthailand","7321994721956596997","Street food walk on Yaowarat"]]}
+ {key:"d1", badge:"1", t1:"Wed 23", t2:"Old Town", color:"#C99500", title:"Old Town, then centralwOrld and Jodd Fairs", blurb:"The Grand Palace and Wat Arun, then centralwOrld and the Jodd Fairs night market, both swapped in from later days. The Thai costume shoot moved to Sun 27.", stops:[
+  {at:"2026-12-23T09:45", done:true, t:"9:45 AM", lat:13.7498558, lng:100.4915765, pid:"ChIJPzZsMU6Z4jARQUzvk913bCo", name:"The Grand Palace", mode:"Grab", how:"Grab or Bolt 15 min from home base. Or MRT Wat Mangkon to Sanam Chai (2 stops) and walk 15 min.", tip:"Covered shoulders and knees. 500 THB. Allow 2 hours. Ticket office shuts 3:30 PM."},
+  {at:"2026-12-23T12:30", done:true, t:"Later that day", lat:13.7438652, lng:100.488444, pid:"ChIJaSv_6gaZ4jARnbiUVn6Z_YY", q:"Wat Arun", name:"Wat Arun", how:"Across the river from the Grand Palace.", tip:"Visited without the costumes. The costume shoot is now at Wat Pho on Sun 27."},
+  {at:"2026-12-23T15:00", done:true, t:"Later that day", lat:13.7465337, lng:100.5391488, pid:"ChIJ4VX0ws-e4jARBGaQ2IACrcQ", name:"centralwOrld", how:"Swapped in from Thu 24.", tip:""},
+  {at:"2026-12-23T20:00", done:true, t:"Night", lat:13.76792, lng:100.5711979, pid:"ChIJk31AdLKf4jARXwt8iVGkqwI", name:"Jodd Fairs night market", how:"Swapped in from Fri 25.", tip:""}
  ]},
- {key:"d2", badge:"2", t1:"Thu 24", t2:"Siam", color:"#3C9A3F", title:"Siam, Banthat Thong and the train market", blurb:"Christmas Eve around Siam with the 3-hour mall block, dinner on Banthat Thong, then the vintage night market out east.", stops:[
-  {at:"2026-12-24T08:45", t:"8:45 AM", lat:13.7342148, lng:100.5273656, pid:"ChIJcQ8J1TCZ4jARRBaANjybQI0", name:"Chula 50 Kitchen", mode:"Grab", how:"Grab or Bolt 7 min.", tip:"Crab fried rice and crab curry for breakfast. Open 7 AM to 7 PM, closed Sundays.", vids:[["kivalive","7381045357179915528","What to order, and why to come early"]]},
-  {at:"2026-12-24T10:00", t:"10:00 AM", lat:13.7493569, lng:100.5281613, pid:"ChIJWVT7hDKZ4jARGJOhe21RhOk", name:"Jim Thompson House", mode:"Grab", how:"Grab or Bolt 10 min.", tip:"House visits are by guided tour, about 45 min. 250 THB."},
-  {at:"2026-12-24T11:30", t:"11:30 AM", lat:13.7535942, lng:100.530245, pid:"ChIJQcxNN8ue4jAR4OLc3JszrTY", name:"Jaekoy (Phetchaburi 12)", mode:"Walk", how:"Walk 8 to 10 min north.", tip:"Isaan lunch: som tam, grilled pork, salmon salad. Ask for less spicy."},
-  {at:"2026-12-24T13:00", t:"1:00 PM", lat:13.7450989, lng:100.5320256, pid:"ChIJ1SuDiNKe4jARSYUpqUN3f3w", name:"Siam Square Soi 2", mode:"BTS", how:"BTS Ratchathewi to Siam (1 stop), or walk 15 min.", tip:"After You, ChaTraMue and BHC Chicken (Siam Center, 2nd floor) are all a few minutes apart."},
-  {at:"2026-12-24T14:15", t:"2:15 PM", lat:13.7465337, lng:100.5391488, pid:"ChIJ4VX0ws-e4jARBGaQ2IACrcQ", name:"centralwOrld", mode:"Walk", how:"Walk 10 min along the covered skywalk.", tip:"The 3-hour mall block. Thong Smith boat noodles and Azabu Sabo gelato are on floor 3. Christmas tree outside."},
-  {at:"2026-12-24T17:15", t:"5:15 PM", lat:13.7471417, lng:100.5411994, pid:"ChIJ2VmPMqCf4jARWPNQdDPYkfE", name:"Big C Ratchadamri", mode:"Walk", how:"Walk 3 min across Ratchadamri Rd.", tip:"Snacks and souvenirs at supermarket prices."},
-  {at:"2026-12-24T18:45", t:"6:45 PM", lat:13.7424996, lng:100.5225179, pid:"ChIJFVMU6y6Z4jARfM273-HwetM", name:"Jeh O Chula", mode:"Grab", how:"Grab or Bolt 15 min. Drop the shopping at home on the way if you like.", tip:"Take a queue number in their app, then wander. Backup with the same tom yum mama: Baan Kook Kai, 150 m away.", vids:[["theycallmegenny","7287230070240840967","How to skip the queue"],["thechinitafoodie","7243441344104910085","Is it worth lining up for?"]]},
-  {at:"2026-12-24T20:30", t:"8:30 PM", lat:13.7422279, lng:100.5229319, pid:"ChIJW-xQ-xmZ4jARDScM8VET6FA", name:"Nueng Nom Nua", mode:"Walk", how:"Walk 1 min.", tip:"Toast cubes, dips and fresh milk. Keep it light, there's a night market next.", vids:[["floofyjer","7399156853915143431","Toast and milk, opposite Jeh O"]]},
-  {at:"2026-12-24T21:30", t:"9:30 PM", lat:13.6923443, lng:100.6512123, pid:"ChIJDYDMLHBgHTERm8DRBile97w", name:"Train Night Market Srinagarindra", mode:"Grab", how:"Grab or Bolt 30–40 min east. Grab home takes about 40 min.", tip:"Open Thursday to Sunday, about 5 PM to 1 AM; some stalls close around midnight. Christmas Eve, so expect crowds and surge prices on Grab. Vintage cars, thrift stalls, lots of food.", vids:[["biteswithlily","7598108209903127829","Everything she ate there"]]}
+ {key:"d2", badge:"2", t1:"Thu 24", t2:"Siam", color:"#3C9A3F", title:"Chula lunch, massage, Siam Square and ICONSIAM", blurb:"Christmas Eve: crab fried rice at Chula, a massage, Siam Square, then ICONSIAM for the river lights. After 4 PM, use trains and boats: the roads around Siam will crawl.", stops:[
+  {at:"2026-12-24T12:30", t:"12:30 PM", lat:13.7342148, lng:100.5273656, pid:"ChIJcQ8J1TCZ4jARRBaANjybQI0", name:"Chula 50 Kitchen", mode:"Grab", how:"Grab or Bolt 7 min.", tip:"Crab fried rice and crab curry for lunch. Open 7 AM to 7 PM, closed Sundays.", vids:[["kivalive","7381045357179915528","What to order, and why to come early"]]},
+  {at:"2026-12-24T13:45", t:"1:45 PM", lat:13.7450292, lng:100.5337725, q:"Let's Relax Spa Siam Square One", name:"Massage: Let's Relax, Siam Square One", mode:"Grab", how:"Grab or Bolt 7 min, or walk 15 min north.", tip:"6th floor, open from 10 AM. Phone now to hold a slot for four: Christmas Eve fills up, and online vouchers need 2 days' notice. If it's full, try a walk-in massage shop in the Siam Square lanes."},
+  {at:"2026-12-24T15:30", t:"3:30 PM", lat:13.7450989, lng:100.5320256, pid:"ChIJ1SuDiNKe4jARSYUpqUN3f3w", name:"Siam Square Soi 2", mode:"Walk", how:"Walk 3 min from Siam Square One.", tip:"After You, ChaTraMue and BHC Chicken (Siam Center, 2nd floor) are all a few minutes apart. Also close: Bangkok Art and Culture Centre (free, open to 8 PM, 5 min by skywalk) and the Christmas display at Parc Paragon. Leave by 4:50 PM."},
+  {at:"2026-12-24T17:30", t:"5:30 PM", lat:13.7268131, lng:100.5103667, pid:"ChIJFRjwgc2Z4jAR9JIadoa9YBY", name:"ICONSIAM", mode:"BTS", how:"BTS Siam to Krung Thon Buri (Silom Line, 7 stops), then Gold Line 1 stop to Charoen Nakhon, inside the mall. About 35 min. Or get off at Saphan Taksin and take the boat from Sathorn Pier, about 10 THB.", tip:"Open 10 AM to 10 PM. On River Park: the light show at 6:30, 7:30 and 8:30 PM (it ends 25 Dec) and the fountain show at 7 and 8 PM. Dinner at SookSiam on the ground floor; HAUS NOWHERE on M and 1st floor. Nearby: The Jam Factory, a short walk north (bookshop, cafes, gallery).", vids:[["lifeinthailandnow","7394737307846282512","SookSiam, the indoor floating market"]]},
+  {at:"2026-12-24T21:15", t:"9:15 PM", lat:13.7424996, lng:100.5225179, pid:"ChIJFVMU6y6Z4jARfM273-HwetM", name:"Jeh O Chula", mode:"Grab", how:"Ferry from ICONSIAM to Si Phraya pier (about 6 THB, listed until 10:30 PM), then Grab or Bolt 10 min. This skips the jam on Charoen Nakhon Rd.", tip:"Optional late supper; skip it if SookSiam was enough. Open 4:30 PM to midnight. Take a queue number in their app before you leave ICONSIAM. Backup with the same tom yum mama: Baan Kook Kai, 150 m away.", vids:[["theycallmegenny","7287230070240840967","How to skip the queue"],["thechinitafoodie","7243441344104910085","Is it worth lining up for?"]]},
+  {at:"2026-12-24T22:15", t:"10:15 PM", lat:13.7422279, lng:100.5229319, pid:"ChIJW-xQ-xmZ4jARDScM8VET6FA", name:"Nueng Nom Nua", mode:"Walk", how:"Walk 1 min.", tip:"Toast cubes, dips and fresh milk. Open 4 PM to 1 AM. Home is a short Grab from here.", vids:[["floofyjer","7399156853915143431","Toast and milk, opposite Jeh O"]]}
  ]},
- {key:"d3", badge:"3", t1:"Fri 25", t2:"River", color:"#1E6FD9", title:"Talat Noi, the Big Buddha and the river", blurb:"Old Chinatown lanes, across to the giant Buddha and the canal artists, Christmas lights at ICONSIAM, then the night market.", stops:[
+ {key:"d3", badge:"3", t1:"Fri 25", t2:"River", color:"#1E6FD9", title:"Talat Noi, the Big Buddha and Kudi Chin", blurb:"Old Chinatown lanes, across to the giant Buddha and the canal artists, then the old Portuguese quarter, sunset over the river and Chinatown night food. Christmas Day: queue early for lunch.", stops:[
   {at:"2026-12-25T09:15", t:"9:15 AM", lat:13.7339233, lng:100.5121152, pid:"ChIJ_aniUACZ4jAR1QV5lqZTCjM", name:"Slow bar Chocolate, Talat Noi", mode:"Walk", how:"Walk 15 min south from home base.", tip:"Taste before you order. Then the Talat Noi street-art lanes."},
   {at:"2026-12-25T10:00", t:"10:00 AM", lat:13.7373132, lng:100.5089791, pid:"ChIJ8xRwiR-Z4jARZCMqxmCFkd4", name:"Song Wat Road", mode:"Walk", how:"Walk 8 min north.", tip:"Old warehouses turned cafes and galleries."},
   {at:"2026-12-25T11:30", t:"11:30 AM", lat:13.7215514, lng:100.4719368, pid:"ChIJZ6CYhMaZ4jARJ98e1bZkf5Y", name:"Hidden Bangkok Bistro", mode:"Grab", how:"Grab or Bolt 20–25 min across the river.", tip:"Lunch facing the giant Buddha. Take a queue number as soon as you arrive.", vids:[["bangkokfoodie","7636331927439543573","The view from the tables"]]},
   {at:"2026-12-25T12:45", t:"12:45 PM", lat:13.7217762, lng:100.4703579, pid:"ChIJvwXXwEWY4jARC2dj117syBA", name:"Wat Paknam", mode:"Walk", how:"Walk 5–10 min.", tip:"Free. Go up to the top floor of the white stupa for the green glass pagoda.", vids:[["richie.got.you","7343217194571943173","The Buddha and the emerald pagoda"]]},
   {at:"2026-12-25T13:45", t:"1:45 PM", lat:13.731232, lng:100.4633342, pid:"ChIJF6uVAzt9HTEROKM0WKZMU7M", name:"The Artist House, Khlong Bang Luang", mode:"Grab", how:"Grab or Bolt 10 min.", tip:"Canal-side workshop: painting or bead bracelets, from about 150 THB. Open 10 AM to 6 PM.", vids:[["terrxteo","7437022343081233671","Things to do here as a couple or with friends"]]},
-  {at:"2026-12-25T15:45", t:"3:45 PM", lat:13.7268131, lng:100.5103667, pid:"ChIJFRjwgc2Z4jAR9JIadoa9YBY", name:"ICONSIAM", mode:"Grab", how:"Grab or Bolt 20–25 min.", tip:"The 3-hour mall block. SookSiam on the ground floor for dinner, HAUS NOWHERE on M and 1st floor, the river terrace for Christmas lights at dusk.", vids:[["lifeinthailandnow","7394737307846282512","SookSiam, the indoor floating market"]]},
-  {at:"2026-12-25T19:45", t:"7:45 PM", lat:13.76792, lng:100.5711979, pid:"ChIJk31AdLKf4jARXwt8iVGkqwI", name:"Jodd Fairs Ratchada", mode:"MRT", how:"Grab to MRT Hua Lamphong, then MRT to Thailand Cultural Centre, Exit 4. The same line runs straight back home.", tip:"Open 5 PM to 1 AM. Volcano pork ribs, grilled seafood, smoothies.", vids:[["bangkok.discovery","7458514614075051265","Walk-through of the new site"]]}
+  {at:"2026-12-25T15:45", t:"3:45 PM", lat:13.7389448, lng:100.4937727, q:"Santa Cruz Church Bangkok", name:"Kudi Chin and Santa Cruz Church", mode:"Grab", how:"Grab or Bolt 15–20 min.", tip:"The old Portuguese quarter, on Christmas Day. Go to Thanusingha Bakery first for khanom farang (listed as closing at 5 PM), then Baan Kudichin Museum (free, closes 5:30 or 6 PM). The church itself may open only around services."},
+  {at:"2026-12-25T16:45", t:"4:45 PM", lat:13.7367946, lng:100.4954214, q:"Wat Prayurawongsawat", name:"Wat Prayun: white chedi and turtle pond", mode:"Walk", how:"Walk 8 min through the lanes.", tip:"A white chedi you can walk inside and a pond full of turtles. Listed as open 7 AM to 8 PM."},
+  {at:"2026-12-25T17:30", t:"5:30 PM", lat:13.7389727, lng:100.4984969, q:"Chao Phraya Sky Park", name:"Chao Phraya Sky Park at sunset", mode:"Walk", how:"Walk 5 min; the entrance is beside Phra Pok Klao Bridge.", tip:"A garden on an unfinished rail bridge across the river. Sunset is near 5:55 PM. Listed as open 5 AM to 8 PM. Walk across to the far bank, next to the Pak Khlong Talat flower market."},
+  {at:"2026-12-25T18:45", t:"6:45 PM", lat:13.7373794, lng:100.5129349, pid:"ChIJ95Nh9yGZ4jARAjfcG2uIZFg", q:"Yaowarat Road", name:"Yaowarat Road: Chinatown night food", mode:"MRT", how:"Walk 10 min to MRT Sanam Chai, 2 stops to Wat Mangkon. Walk 700 m home afterwards.", tip:"Neon, seafood, toasted buns, mango sticky rice. Christmas night will be packed, so come by MRT and on foot, not by car.", vids:[["friendsfromthailand","7321994721956596997","Street food walk on Yaowarat"]]}
  ]},
- {key:"d4", badge:"4", t1:"Sat 26", t2:"Sukhumvit", color:"#E3007D", title:"Erawan, EmSphere and Tichuca", blurb:"One line down Sukhumvit by BTS, ending on a rooftop at sunset. A free evening after.", stops:[
+ {key:"d4", badge:"4", t1:"Sat 26", t2:"Sukhumvit", color:"#E3007D", title:"Erawan, EmSphere and Tichuca", blurb:"One line down Sukhumvit by BTS, a rooftop at sunset, then the vintage train market out east.", stops:[
   {at:"2026-12-26T10:15", t:"10:15 AM", lat:13.6294498, lng:100.5893623, pid:"ChIJL-1RuzKh4jARd-9ZboreTeA", name:"The Erawan Museum", mode:"BTS", how:"MRT Hua Lamphong to Sukhumvit, BTS Asok to Chang Erawan, then Bolt 5 min. About 1 hour.", tip:"500 THB at the gate; online tickets are cheaper. Open 9 AM to 6 PM.", vids:[["lifeinthailandnow","7405572199333170449","The elephant, inside and out"]]},
   {at:"2026-12-26T12:45", t:"12:45 PM", lat:13.7322995, lng:100.5662275, pid:"ChIJOVGLdfWf4jARwWvk1NHh5EA", name:"EMSPHERE", mode:"BTS", how:"BTS Chang Erawan to Phrom Phong, about 25 min, walk 5 min.", tip:"The 3-hour mall block. Lunch in the ground-floor food hall."},
   {at:"2026-12-26T16:00", t:"4:00 PM", lat:13.7202176, lng:100.5838945, pid:"ChIJ115G2E-f4jARGSJGa50Ly6A", name:"Phed Mark", mode:"BTS", how:"BTS Phrom Phong to Ekkamai (2 stops), walk 3 min.", tip:"Pad krapow, early dinner. Cash only; order spice level 1 or 2. Closes 7 PM."},
-  {at:"2026-12-26T17:00", t:"5:00 PM", lat:13.7223968, lng:100.5805317, pid:"ChIJPXYszxSf4jARvqTluQfT_is", name:"Tichuca Rooftop Bar", mode:"Walk", how:"Walk 7 min to the T-One Building, lift to floor 46.", tip:"Opens 5 PM. Be at the door then to skip the queue and catch sunset. Bring passports; one drink each is the entry. Home afterwards: BTS Ekkamai to Asok, then MRT Sukhumvit to Hua Lamphong, about 45 min.", vids:[["mysuitcasejourneys","7237685542375197957","Come at 5 PM, bring ID"],["sandymakessense","7462318706916429089","Sunset under the glowing tree"]]}
+  {at:"2026-12-26T17:00", t:"5:00 PM", lat:13.7223968, lng:100.5805317, pid:"ChIJPXYszxSf4jARvqTluQfT_is", name:"Tichuca Rooftop Bar", mode:"Walk", how:"Walk 7 min to the T-One Building, lift to floor 46.", tip:"Opens 5 PM. Be at the door then to skip the queue and catch sunset. Bring passports; one drink each is the entry.", vids:[["mysuitcasejourneys","7237685542375197957","Come at 5 PM, bring ID"],["sandymakessense","7462318706916429089","Sunset under the glowing tree"]]},
+  {at:"2026-12-26T19:30", t:"7:30 PM", lat:13.6923443, lng:100.6512123, pid:"ChIJDYDMLHBgHTERm8DRBile97w", name:"Train Night Market Srinagarindra", mode:"Grab", how:"Grab or Bolt 30–40 min from Tichuca. Grab home takes about 40 min.", tip:"Moved from Thu 24: Saturday is already out east. Open Thursday to Sunday from 5 PM; closing is listed as midnight or 1 AM. Vintage cars, thrift stalls, lots of food.", vids:[["biteswithlily","7598108209903127829","Everything she ate there"]]}
  ]},
- {key:"d5", badge:"5", t1:"Sun 27", t2:"Chatuchak", color:"#7A3FB0", title:"Chatuchak, boat noodles, last Banthat Thong dinner", blurb:"Shopping in the morning, a free afternoon to pack, and a short last dinner close to home before the early airport ride.", stops:[
-  {at:"2026-12-27T10:00", t:"10:00 AM", lat:13.799781, lng:100.5504245, pid:"ChIJ3fiD6BSc4jARS324hNeR8ZE", name:"Chatuchak Weekend Market", mode:"MRT", how:"MRT Hua Lamphong to Kamphaeng Phet, direct, about 40 min.", tip:"Cash, comfy shoes, a spare bag.", vids:[["ladydyla00","7521054066743545096","Souvenirs, clothes, bags and food"]]},
-  {at:"2026-12-27T13:30", t:"1:30 PM", lat:13.7658053, lng:100.5394452, pid:"ChIJ46MaYLCe4jARYgKxjbDAMYw", name:"Baan Kuay Tiew Ruathong", mode:"BTS", how:"BTS Mo Chit to Victory Monument (4 stops), walk 5 min.", tip:"Small bowls of boat noodles, about 20 THB each, so order several. Cash only. Closed Mondays.", vids:[["dinhaobongg","7363951387065044225","Top 3 flavours, reviewed in Vietnamese"]]},
-  {at:"2026-12-27T15:00", t:"3:00 PM", place:HOME, name:"Home base: rest and pack", mode:"Grab", how:"Grab or Bolt 20 min.", tip:"Weigh bags for the 7 kg cabin limit. Confirm the 4:45 AM airport car."},
-  {at:"2026-12-27T18:00", t:"6:00 PM", lat:13.7466887, lng:100.5237356, pid:"ChIJqZ1x1xGZ4jAR_z_74kP1EwA", name:"Som Som Seafood", mode:"Grab", how:"Grab 5 min or walk 15 min.", tip:"Grilled river prawns, curry crab. Closed Wednesdays. Backup on the same street: Puponfai.", vids:[["bangkok.discovery","7350645403747929352","Four curry-crab spots, Som Som included"]]},
-  {at:"2026-12-27T19:15", t:"7:15 PM", lat:13.7417084, lng:100.5226502, pid:"ChIJPaHdLxKZ4jARyYrky-xvvtg", name:"Thai Dong Kha", mode:"Walk", how:"Walk 8 min south along Banthat Thong.", tip:"Marinated raw seafood by the scoop, to share."},
-  {at:"2026-12-27T20:00", t:"8:00 PM", lat:13.7369497, lng:100.5219298, pid:"ChIJkYmQ3RCZ4jARRjxPaEGJgYA", name:"Mother Cows", mode:"Walk", how:"Walk 7 min south. Home by 9 PM.", tip:"French toast with milk ice cream to finish the trip."}
+ {key:"d5", badge:"5", t1:"Sun 27", t2:"Chatuchak", color:"#7A3FB0", title:"Chatuchak, Thai costume at Wat Pho, last dinner", blurb:"Shopping from 9 AM, then the garland and Thai costume shoot, now at Wat Pho because Wat Arun is done. Dinner starts later, so pack before leaving in the morning.", stops:[
+  {at:"2026-12-27T09:00", t:"9:00 AM", lat:13.799781, lng:100.5504245, pid:"ChIJ3fiD6BSc4jARS324hNeR8ZE", name:"Chatuchak Weekend Market", mode:"MRT", how:"MRT Hua Lamphong to Kamphaeng Phet, direct, about 40 min.", tip:"Opens 9 AM. Cash, comfy shoes, a spare bag. Leave just before noon: the afternoon is timed around sunset.", vids:[["ladydyla00","7521054066743545096","Souvenirs, clothes, bags and food"]]},
+  {at:"2026-12-27T12:20", t:"12:20 PM", lat:13.7658053, lng:100.5394452, pid:"ChIJ46MaYLCe4jARYgKxjbDAMYw", name:"Baan Kuay Tiew Ruathong", mode:"BTS", how:"BTS Mo Chit to Victory Monument (4 stops), walk 5 min.", tip:"Small bowls of boat noodles, about 20 THB each, so order several. Cash only. Closed Mondays.", vids:[["dinhaobongg","7363951387065044225","Top 3 flavours, reviewed in Vietnamese"]]},
+  {at:"2026-12-27T13:20", t:"1:20 PM", place:HOME, name:"Home base: drop the shopping", mode:"Grab", how:"Grab or Bolt 20 min.", tip:"A 15-minute stop. Pick up hair ties, clips and makeup for the shoot. Confirm the 4:45 AM airport car."},
+  {at:"2026-12-27T13:50", t:"1:50 PM", lat:13.7416831, lng:100.4963788, pid:"ChIJL-UmnhyZ4jARuwY-UTadgnI", q:"Pak Khlong Talat", name:"Pak Khlong Talat: malai hair garland", mode:"Grab", how:"Grab or Bolt about 12 min from home base.", tip:"The hair-garland stall is next to Mixue, about 120 THB, 9 AM to 6 PM, walk-in. Keep it to 20 minutes; the costume slot is next."},
+  {at:"2026-12-27T14:15", t:"2:15 PM", lat:13.7484444, lng:100.4979453, q:"Yakthai Poshtel", name:"Yak Thai Poshtel Cafe & Studio: costume rental", mode:"Grab", how:"Grab or Bolt 5 min, or walk 15 min north.", tip:"Message +66 91 789 2152 to book this new slot, and ask the price and how late you can return the costumes (you'll bring them back around 6:30 PM). Only one blog vouches for this shop; backup is Absolute Thai next to Wat Arun. If you're wearing the garland, ask them to style around it."},
+  {at:"2026-12-27T15:30", t:"3:30 PM", lat:13.7490287, lng:100.4971777, q:"Wat Ratchabophit Sathitmahasimaram Ratchaworawihan", name:"Wat Ratchabophit in costume", mode:"Walk", how:"Walk 2 min across the street.", tip:"Free entry, photos allowed. Hours differ by source (6 AM–6 PM or 8 AM–5 PM). Leave by 4:15 PM for Wat Pho."},
+  {at:"2026-12-27T16:30", t:"4:30 PM", lat:13.7464237, lng:100.4927733, pid:"ChIJgcxFcQWZ4jARLsIR9Qia9H0", name:"Wat Pho in costume", mode:"Walk", how:"Walk 12 min south, or Grab 5 min.", tip:"The Reclining Buddha and the tiled chedis. 300 THB, cash. Listed as open 8 AM to 6:30 PM, last entry near 6 PM. Around 5:45 PM, walk 3 min to the Tha Tien riverside to see Wat Arun at sunset from across the river."},
+  {at:"2026-12-27T18:30", t:"6:30 PM", lat:13.7484444, lng:100.4979453, q:"Yakthai Poshtel", name:"Return the costumes at Yak Thai", mode:"Walk", how:"Walk 12 min, or Grab 5 min.", tip:"If the shop closes before this, leave Wat Pho earlier."},
+  {at:"2026-12-27T19:15", t:"7:15 PM", lat:13.7466887, lng:100.5237356, pid:"ChIJqZ1x1xGZ4jAR_z_74kP1EwA", name:"Som Som Seafood", mode:"Grab", how:"Grab or Bolt about 15 min from Yak Thai.", tip:"Grilled river prawns, curry crab. Closed Wednesdays. Backup on the same street: Puponfai.", vids:[["bangkok.discovery","7350645403747929352","Four curry-crab spots, Som Som included"]]},
+  {at:"2026-12-27T20:15", t:"8:15 PM", lat:13.7417084, lng:100.5226502, pid:"ChIJPaHdLxKZ4jARyYrky-xvvtg", name:"Thai Dong Kha", mode:"Walk", how:"Walk 8 min south along Banthat Thong.", tip:"Marinated raw seafood by the scoop, to share. Skip it if dinner is running late."},
+  {at:"2026-12-27T20:45", t:"8:45 PM", lat:13.7369497, lng:100.5219298, pid:"ChIJkYmQ3RCZ4jARRjxPaEGJgYA", name:"Mother Cows", mode:"Walk", how:"Walk 7 min south. Home by 9:30 PM.", tip:"French toast with milk ice cream to finish the trip. Back home, weigh bags for the 7 kg cabin limit."}
  ]},
  {key:"dep", badge:"✈", t1:"Mon 28", t2:"Fly home", color:"#6B6E86", title:"Fly home", blurb:"Early start. No sightseeing today.", route:{from:HOME, to:DMK}, stops:[
   {at:"2026-12-28T04:45", t:"4:45 AM", place:HOME, name:"Leave home base", mode:"Grab", how:"Pre-booked Grab, Bolt or the host's car, about 30 min.", tip:"Check the SG Arrival Card is done for all four of us."},
@@ -470,7 +473,8 @@ const BEFORE = [
   ["By Mon 21 Dec","Tell the host we arrive around 12:30 AM; decide on the 450 THB pickup","Ask whether they take PromptPay QR."],
   ["Tue 22, 6:40 PM","At Changi Terminal 4 for check-in","Counters close about 1 hour before departure."],
   ["From Sat 26 Dec","Submit the SG Arrival Card for the flight home (MyICA app)","All four of us, citizens and pass holders."],
-  ["Sun 27, night","Pre-book the 4:45 AM ride, weigh bags, set two alarms",""]
+  ["Sun 27, night","Pre-book the 4:45 AM ride, weigh bags, set two alarms",""],
+  ["By Sat 26 Dec","Re-book the costumes at Yak Thai for Sun 27, about 2:15 PM","+66 91 789 2152. Ask the price and whether a 6:30 PM return is fine."]
 ];
 const PACK = [
   ["Passport, and the Singapore pass card if you have one",""],
@@ -489,7 +493,7 @@ const PACK = [
 const BUDGET = [
   ["Getting around: airport rides, trains, boats, Grab shares",1400],
   ["Food and drinks, 5 days",3500],
-  ["Grand Palace, Wat Arun, Wat Pho, Jim Thompson, Erawan",1750],
+  ["Grand Palace, Wat Arun, Wat Pho, Erawan",1500],
   ["Costume, malai garland, Artist House workshop, a Tichuca drink",1470],
   ["eSIM or data",250],
   ["Shopping and souvenirs",2500],
@@ -516,7 +520,7 @@ const PHRASES = [
  {g:"Shopping and photos", items:[
   {th:"เท่าไรคะ / ครับ", say:"Tao rai ka / krub?", doc:"Thau ray khá?", en:"How much is it?", vi:"Bao nhiêu tiền?"},
   {th:"ลดหน่อยได้ไหม", say:"Lot noi dai mai?", doc:"Lốt nòi đai mái?", en:"Can you lower the price a little?", vi:"Bớt chút được không?"},
-  {th:"สวยมาก", say:"Suay mak", doc:"Suổi ma", en:"So beautiful", vi:"Xinh quá", note:"For the costume photos at Wat Arun."}
+  {th:"สวยมาก", say:"Suay mak", doc:"Suổi ma", en:"So beautiful", vi:"Xinh quá", note:"For the costume photos at Wat Pho."}
  ]}
 ];
 
@@ -617,12 +621,12 @@ function renderDay(key, opts){
     const vids = (s.vids||[]);
     const mapBtn = p ? '<button class="btn small only-m" onclick="event.stopPropagation();showOnMap('+i+')">Map</button>' : "";
     const vidBtn = vids.length ? '<button class="btn small tt" data-vids="'+i+'" onclick="event.stopPropagation();showVids('+i+',this)">TikTok ('+vids.length+')</button>' : "";
-    return '<li class="stop'+(p?"":" nopin")+'" id="stop-'+i+'">'+
+    return '<li class="stop'+(p?"":" nopin")+(s.done?" done":"")+'" id="stop-'+i+'">'+
       '<span class="dot" aria-hidden="true">'+num+'</span>'+
       '<div class="card" tabindex="0" role="button" aria-label="Show '+esc(s.name)+' on the map" onclick="selectStop(current,'+i+',true)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectStop(current,'+i+',true)}">'+
-        '<div class="time">'+esc(s.t)+'</div>'+
+        '<div class="time">'+esc(s.t)+(s.done?'<span class="tag ok">Done</span>':'')+'</div>'+
         '<h4>'+esc(s.name)+'</h4>'+
-        '<p class="how"><span class="mode '+s.mode+'">'+s.mode+'</span><span>'+esc(s.how)+'</span></p>'+
+        '<p class="how">'+(s.mode?'<span class="mode '+s.mode+'">'+s.mode+'</span>':'')+'<span>'+esc(s.how)+'</span></p>'+
         (s.tip ? '<p class="tip">'+esc(s.tip)+'</p>' : '')+
         (s.alt ? '<div class="alt"><span class="k">Or instead</span><b>'+esc(s.alt.name)+'</b><p>'+esc(s.alt.how)+'</p><p class="tip">'+esc(s.alt.tip)+'</p>'+
           '<div class="acts"><a class="btn small" target="_blank" rel="noopener" href="'+navUrl(s.alt)+'" onclick="event.stopPropagation()">Directions</a>'+
@@ -694,7 +698,7 @@ function dayText(day){
   out.push("🇹🇭 Bangkok · " + day.t1 + " Dec: " + day.title);
   out.push(day.blurb, "");
   day.stops.forEach((s,i) => {
-    out.push((i+1) + ". " + s.t + " · " + s.name);
+    out.push((i+1) + ". " + s.t + " · " + s.name + (s.done ? " ✅" : ""));
     out.push((MODE_EMOJI[s.mode] || "➡️") + " " + s.how);
     if (o.tips && s.tip) out.push("💡 " + s.tip);
     if (o.links && loc(s)) out.push("📍 " + placeUrl(s));
